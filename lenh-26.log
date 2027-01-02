@@ -1,0 +1,46 @@
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== f4 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1 QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 16:29:10 UTC 2027
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  2917634 Jan  2 16:30 /tmp/aodx-f4/video.mp4
+nhờ: mv $dir/video.mp4 $dir/duoi.mp4
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3490874 Jan  2 16:30 /tmp/aodx-f4/video.mp4
+nhờ: mv $dir/video.mp4 $dir/tren.mp4
+xong f4 sau 103 giây
+báo lỗi: SpringBoard-2027-01-02-162901.ips
+Sat Jan  2 16:31:00 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:31:04
+=== t4 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 16:31:05 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t4 sau 294 giây
+Sat Jan  2 16:36:21 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:36:26
+có danh sách mới

@@ -1,0 +1,20 @@
+Preferences đã nạp
+bảng UITableView kiểu 1, view UIView, đầu trang <AODPreviewHeader: 0x7fdc8a155040; frame = (0 -64; 375 353); layer = <CALayer: 0x6000017d6760>>
+01 khoa: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+02 tron-dang-thu-1: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+03 tron-dang-thu-2: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+04 tron-duoi: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+05 tron-dang-bung-1: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+06 tron-dang-bung-2: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+07 sang-lai: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+08 tron-tren: Đang hiện AOD | Đồng hồ trượt lên trên hình tròn. | đầu trang {{0, -64}, {375, 353}}
+09 tron-tren-bao: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+10 tron-duoi-bao: Đang hiện AOD | Đồng hồ trượt xuống dưới hình tròn. | đầu trang {{0, -64}, {375, 353}}
+11 mo-tam-nghi: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, -64}, {375, 353}}
+12 cuon-muc-tron: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, 356}, {375, 296}}
+13 tron-mo-80: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+14 het-tron-con-mo: Đang hiện AOD | Hình nền mờ ở lại, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+15 khong-tron: Đang hiện AOD | Bật “Thu hình nền vào hình tròn” thì mục này mới có tác dụng. | đầu trang {{0, 356}, {375, 296}}
+16 toi-gian-tron: Đang hiện AOD | Mục này chỉ dùng cho kiểu Giống Apple. | đầu trang {{0, 356}, {375, 296}}
+17 nen-toi-tron: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+xong

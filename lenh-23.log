@@ -1,0 +1,30 @@
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== t1 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 16:21:37 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t1 sau 319 giây
+Sat Jan  2 16:27:04 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:27:07
+có danh sách mới

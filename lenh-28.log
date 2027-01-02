@@ -1,0 +1,71 @@
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== f6 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1 QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 16:44:21 UTC 2027
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3451998 Jan  2 16:45 /tmp/aodx-f6/video.mp4
+nhờ: mv $dir/video.mp4 $dir/duoi.mp4
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3689747 Jan  2 16:45 /tmp/aodx-f6/video.mp4
+nhờ: mv $dir/video.mp4 $dir/tren.mp4
+xong f6 sau 97 giây
+Sat Jan  2 16:46:03 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:46:11
+=== t6 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 16:46:11 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t6 sau 294 giây
+Sat Jan  2 16:51:27 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:51:36
+ld: warning: -undefined dynamic_lookup is deprecated on iOS-simulator
+đã biên dịch trang aod
+
+com.apple.Preferences: 15197
+Preferences đã nạp
+bảng UITableView kiểu 1, view UIView, đầu trang <AODPreviewHeader: 0x7f7ac7254be0; frame = (0 -64; 375 353); layer = <CALayer: 0x6000030ea680>>
+01 khoa: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+02 tron-dang-thu-1: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+03 tron-dang-thu-2: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+04 tron-duoi: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+05 tron-dang-bung-1: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+06 tron-dang-bung-2: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+07 sang-lai: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+08 tron-tren: Đang hiện AOD | Đồng hồ trượt lên trên hình tròn. | đầu trang {{0, -64}, {375, 353}}
+09 tron-tren-bao: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+10 tron-duoi-bao: Đang hiện AOD | Đồng hồ trượt xuống dưới hình tròn. | đầu trang {{0, -64}, {375, 353}}
+11 mo-tam-nghi: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, -64}, {375, 353}}
+12 cuon-muc-tron: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, 356}, {375, 296}}
+13 tron-mo-80: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+14 het-tron-con-mo: Đang hiện AOD | Hình nền mờ ở lại, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+15 khong-tron: Đang hiện AOD | Bật “Thu hình nền vào hình tròn” thì mục này mới có tác dụng. | đầu trang {{0, 356}, {375, 296}}
+16 toi-gian-tron: Đang hiện AOD | Mục này chỉ dùng cho kiểu Giống Apple. | đầu trang {{0, 356}, {375, 296}}
+17 nen-toi-tron: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+xong
+Wrote screenshot to: /tmp/ketqua/l28/c6/that.jpg
+đã gửi lên ket-qua-kinh-ip15 16:52:57
+có danh sách mới

@@ -1,0 +1,356 @@
+Sat Jan  2 15:51:35 UTC 2027
+ProductName:		macOS ProductVersion:		15.8.3 BuildVersion:		24H241 x86_64
+4 15032385536 /dev/disk1s5s1   325Gi    10Gi   104Gi    10%    426k  1.1G    0%   /
+Xcode 16.4 Build version 16F6 === cài iOS 15.5
+Sat Jan  2 15:51:50 UTC 2027
+Deleting Archive
+Finished
+Sat Jan  2 16:10:43 UTC 2027
+đã gửi 16:11:43
+=== lệnh 22 (bc09854ef236dcca6e994227aced7800bfd45cdc)
+Sat Jan  2 16:11:44 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+=== tạo ip15 27F045BB-E10C-417B-A772-9B895309A3B6
+Sat Jan  2 16:12:04 UTC 2027
+
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+Simulator device failed to install the application.
+Unhandled error domain NSPOSIXErrorDomain, code 2
+Underlying error (domain=NSPOSIXErrorDomain, code=2):
+	lstat of /tmp/Nhac.app failed: No such file or directory
+	Unhandled error domain NSPOSIXErrorDomain, code 2
+Sat Jan  2 16:16:39 UTC 2027
+ld: warning: -undefined dynamic_lookup is deprecated on iOS-simulator
+đã biên dịch trang aod
+
+com.apple.Preferences: 34818
+Preferences đã nạp
+bảng UITableView kiểu 1, view UIView, đầu trang <AODPreviewHeader: 0x7fdc8a155040; frame = (0 -64; 375 353); layer = <CALayer: 0x6000017d6760>>
+01 khoa: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+02 tron-dang-thu-1: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+03 tron-dang-thu-2: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+04 tron-duoi: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+05 tron-dang-bung-1: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+06 tron-dang-bung-2: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+07 sang-lai: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+08 tron-tren: Đang hiện AOD | Đồng hồ trượt lên trên hình tròn. | đầu trang {{0, -64}, {375, 353}}
+09 tron-tren-bao: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+10 tron-duoi-bao: Đang hiện AOD | Đồng hồ trượt xuống dưới hình tròn. | đầu trang {{0, -64}, {375, 353}}
+11 mo-tam-nghi: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, -64}, {375, 353}}
+12 cuon-muc-tron: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, 356}, {375, 296}}
+13 tron-mo-80: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+14 het-tron-con-mo: Đang hiện AOD | Hình nền mờ ở lại, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+15 khong-tron: Đang hiện AOD | Bật “Thu hình nền vào hình tròn” thì mục này mới có tác dụng. | đầu trang {{0, 356}, {375, 296}}
+16 toi-gian-tron: Đang hiện AOD | Mục này chỉ dùng cho kiểu Giống Apple. | đầu trang {{0, 356}, {375, 296}}
+17 nen-toi-tron: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+xong
+Wrote screenshot to: /tmp/ketqua/l22/c1/that.jpg
+đã gửi lên ket-qua-kinh-ip15 16:18:16
+đã gửi lên ket-qua-kinh-ip15 16:18:19
+=== xong lệnh 22
+Sat Jan  2 16:18:19 UTC 2027
+=== lệnh 23 (1ee773259438c6a5a81f3a4e43315791a7ad2bd7)
+Sat Jan  2 16:21:21 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== t1 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 16:21:37 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t1 sau 319 giây
+Sat Jan  2 16:27:04 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:27:07
+có danh sách mới
+=== xong lệnh 23
+Sat Jan  2 16:27:07 UTC 2027
+=== lệnh 25 (1a3ab08b601ef3dc5dc6ea131d3e811fd74ea64d)
+Sat Jan  2 16:27:16 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== f3 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1 QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 16:27:32 UTC 2027
+xong f3 sau 41 giây
+Sat Jan  2 16:28:37 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:28:41
+có danh sách mới
+=== xong lệnh 25
+Sat Jan  2 16:28:41 UTC 2027
+=== lệnh 26 (6ad55ceeb4e774f7d61d81919445569287caef49)
+Sat Jan  2 16:28:50 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== f4 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1 QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 16:29:10 UTC 2027
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  2917634 Jan  2 16:30 /tmp/aodx-f4/video.mp4
+nhờ: mv $dir/video.mp4 $dir/duoi.mp4
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3490874 Jan  2 16:30 /tmp/aodx-f4/video.mp4
+nhờ: mv $dir/video.mp4 $dir/tren.mp4
+xong f4 sau 103 giây
+báo lỗi: SpringBoard-2027-01-02-162901.ips
+Sat Jan  2 16:31:00 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:31:04
+=== t4 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 16:31:05 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t4 sau 294 giây
+Sat Jan  2 16:36:21 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:36:26
+có danh sách mới
+=== xong lệnh 26
+Sat Jan  2 16:36:27 UTC 2027
+=== lệnh 27 (4e8226a12fee8bc0d14cc7055110c769b56c8a9b)
+Sat Jan  2 16:36:36 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== f5 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1 QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 16:36:50 UTC 2027
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3230627 Jan  2 16:38 /tmp/aodx-f5/video.mp4
+nhờ: mv $dir/video.mp4 $dir/duoi.mp4
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3647599 Jan  2 16:38 /tmp/aodx-f5/video.mp4
+nhờ: mv $dir/video.mp4 $dir/tren.mp4
+xong f5 sau 86 giây
+Sat Jan  2 16:38:34 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:38:40
+=== t5 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 16:38:40 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t5 sau 307 giây
+Sat Jan  2 16:43:54 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:44:00
+có danh sách mới
+=== xong lệnh 27
+Sat Jan  2 16:44:00 UTC 2027
+=== lệnh 28 (5ffbbcfdf477dc6d8d29ce0b24c6ee891c5b45eb)
+Sat Jan  2 16:44:09 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== f6 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1 QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 16:44:21 UTC 2027
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3451998 Jan  2 16:45 /tmp/aodx-f6/video.mp4
+nhờ: mv $dir/video.mp4 $dir/duoi.mp4
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3689747 Jan  2 16:45 /tmp/aodx-f6/video.mp4
+nhờ: mv $dir/video.mp4 $dir/tren.mp4
+xong f6 sau 97 giây
+Sat Jan  2 16:46:03 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:46:11
+=== t6 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 16:46:11 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t6 sau 294 giây
+Sat Jan  2 16:51:27 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:51:36
+ld: warning: -undefined dynamic_lookup is deprecated on iOS-simulator
+đã biên dịch trang aod
+
+com.apple.Preferences: 15197
+Preferences đã nạp
+bảng UITableView kiểu 1, view UIView, đầu trang <AODPreviewHeader: 0x7f7ac7254be0; frame = (0 -64; 375 353); layer = <CALayer: 0x6000030ea680>>
+01 khoa: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+02 tron-dang-thu-1: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+03 tron-dang-thu-2: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+04 tron-duoi: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -64}, {375, 353}}
+05 tron-dang-bung-1: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+06 tron-dang-bung-2: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+07 sang-lai: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -64}, {375, 353}}
+08 tron-tren: Đang hiện AOD | Đồng hồ trượt lên trên hình tròn. | đầu trang {{0, -64}, {375, 353}}
+09 tron-tren-bao: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+10 tron-duoi-bao: Đang hiện AOD | Đồng hồ trượt xuống dưới hình tròn. | đầu trang {{0, -64}, {375, 353}}
+11 mo-tam-nghi: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, -64}, {375, 353}}
+12 cuon-muc-tron: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, 356}, {375, 296}}
+13 tron-mo-80: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+14 het-tron-con-mo: Đang hiện AOD | Hình nền mờ ở lại, sáng 35%. | đầu trang {{0, 356}, {375, 296}}
+15 khong-tron: Đang hiện AOD | Bật “Thu hình nền vào hình tròn” thì mục này mới có tác dụng. | đầu trang {{0, 356}, {375, 296}}
+16 toi-gian-tron: Đang hiện AOD | Mục này chỉ dùng cho kiểu Giống Apple. | đầu trang {{0, 356}, {375, 296}}
+17 nen-toi-tron: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -64}, {375, 353}}
+xong
+Wrote screenshot to: /tmp/ketqua/l28/c6/that.jpg
+đã gửi lên ket-qua-kinh-ip15 16:52:57
+có danh sách mới
+=== xong lệnh 28
+Sat Jan  2 16:52:58 UTC 2027
+=== lệnh 29 (e14abdb6aa5646616cc7007f3513279059f70d8c)
+Sat Jan  2 16:53:06 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== r6 (cuoi AODX_GIALAP=tui,giatoc,pin)
+Sat Jan  2 16:53:19 UTC 2027
+xong r6 sau 202 giây
+Sat Jan  2 16:57:02 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 16:57:09
+có danh sách mới
+=== xong lệnh 29
+Sat Jan  2 16:57:10 UTC 2027
+=== lệnh 30 (f4ea12a1260f7eea4452be1fa55339d7a9206c7b)
+Sat Jan  2 16:57:18 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== r8 (cuoi AODX_GIALAP=tui,giatoc,pin)
+Sat Jan  2 16:57:29 UTC 2027
+xong r8 sau 204 giây
+Sat Jan  2 17:01:09 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 17:01:18
+=== t8 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1)
+Sat Jan  2 17:01:19 UTC 2027
+nhờ: nhac
+An error was encountered processing the command (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+Simulator device failed to launch com.aodx.nhac.
+Underlying error (domain=FBSOpenApplicationServiceErrorDomain, code=4):
+	The request to open "com.aodx.nhac" failed.
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=2):
+The operation couldn’t be completed. No such file or directory
+No such file or directory
+cat: /Documents/nhac.txt: No such file or directory
+
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+nhờ: dungnhac
+An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=3):
+Simulator device failed to terminate com.aodx.nhac.
+FBSSystemService reported failure without an error, possibly because the app is not currently running.
+Underlying error (domain=NSPOSIXErrorDomain, code=3):
+	Application termination failed.
+	FBSSystemService reported failure without an error, possibly because the app is not currently running.
+xong t8 sau 294 giây
+Sat Jan  2 17:06:32 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 17:06:40
+=== f8 (tron AODX_GIALAP=tui,giatoc,pin KINH_NHAC=1 QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 17:06:41 UTC 2027
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3764499 Jan  2 17:07 /tmp/aodx-f8/video.mp4
+nhờ: mv $dir/video.mp4 $dir/duoi.mp4
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  3203485 Jan  2 17:08 /tmp/aodx-f8/video.mp4
+nhờ: mv $dir/video.mp4 $dir/tren.mp4
+xong f8 sau 84 giây
+Sat Jan  2 17:08:25 UTC 2027
+đã gửi lên ket-qua-kinh-ip15 17:08:37
+đã gửi lên ket-qua-kinh-ip15 17:08:48
+=== xong lệnh 30
+Sat Jan  2 17:08:48 UTC 2027
+=== lệnh 31 (ee269f059d492a41b30e7c22e0fe2639b8aedc22)
+Sat Jan  2 17:09:05 UTC 2027
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+đã gửi lên ket-qua-kinh-ip15 17:09:28
+=== xong lệnh 31
+Sat Jan  2 17:09:28 UTC 2027
+=== nghỉ
+Sat Jan  2 17:21:39 UTC 2027

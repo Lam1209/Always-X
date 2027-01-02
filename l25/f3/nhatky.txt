@@ -1,0 +1,9 @@
+Always On Screen Tweak280Sim v260d khác - x86_64 - iOS 15.5 - trạng thái 0
+API: blank=0 unblank=0 hệ số=0/0 đọc=0 sáng=0 trạng thái=0 túi=0 tiệm cận=1 AOD gốc=0 nguồn thấp=0
+Hình nền: làm mờ=0 mức mờ=0 sáng=0% chìm=0 hình tròn=0 đồng hồ ở dưới
+Cài đặt: bật=0 kiểu=0 thông báo=0 sáng=0% thời lượng=0 pin yếu=0 dịch=0/0px/0s túi=0 nguồn thấp=0 nghỉ đêm=0/0-0 giờ
+
+
+
+Màn hình khóa lúc hiện AOD gần nhất:
+(null)

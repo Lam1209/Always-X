@@ -1,0 +1,167 @@
+Always On Screen Tweak280Sim v260d khác - x86_64 - iOS 15.5 - trạng thái 0
+API: blank=1 unblank=1 hệ số=1/1 đọc=1 sáng=1 trạng thái=0 túi=1 tiệm cận=1 AOD gốc=0 nguồn thấp=0
+Hình nền: làm mờ=0 mức mờ=25 sáng=35% chìm=0 hình tròn=0 đồng hồ ở dưới
+Cài đặt: bật=1 kiểu=0 thông báo=1 sáng=40% thời lượng=0 pin yếu=1 dịch=1/12px/60s túi=1 nguồn thấp=0 nghỉ đêm=0/23-6 giờ
+
+16:26:17.606  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:17.606  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:18.807  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:19.218  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:19.288  trả lại màn hình khóa gốc
+16:26:19.321  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:19.521  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:21.212  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 285 ms
+16:26:21.237  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 312 ms
+16:26:21.246  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.2 giây CPU và thức 147 lần
+16:26:21.249  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:21.267  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:21.447  iOS ngắt tấm nền: giữ lại
+16:26:21.448  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:21.615  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:21.615  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:22.817  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:23.223  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:23.235  trả lại màn hình khóa gốc
+16:26:23.259  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:23.448  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:24.940  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 73 ms
+16:26:24.962  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 95 ms
+16:26:24.968  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:24.985  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:25.165  iOS ngắt tấm nền: giữ lại
+16:26:25.166  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:25.227  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.1 giây CPU và thức 149 lần
+16:26:25.335  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:25.335  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:26.537  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:26.936  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:26.952  trả lại màn hình khóa gốc
+16:26:26.978  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:27.165  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:28.675  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 95 ms
+16:26:28.702  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 122 ms
+16:26:28.711  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:28.724  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:28.902  iOS ngắt tấm nền: giữ lại
+16:26:28.903  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:28.942  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.2 giây CPU và thức 145 lần
+16:26:29.070  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:29.070  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:30.280  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:30.676  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:30.690  trả lại màn hình khóa gốc
+16:26:30.713  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:30.901  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:32.356  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 42 ms
+16:26:32.380  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 66 ms
+16:26:32.386  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:32.396  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:32.578  iOS ngắt tấm nền: giữ lại
+16:26:32.580  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:32.681  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.2 giây CPU và thức 149 lần
+16:26:32.746  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:32.746  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:33.952  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:34.370  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:34.441  trả lại màn hình khóa gốc
+16:26:34.536  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:34.734  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:36.179  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 37 ms
+16:26:36.197  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 54 ms
+16:26:36.202  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:36.211  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:36.394  iOS ngắt tấm nền: giữ lại
+16:26:36.395  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:36.425  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.2 giây CPU và thức 146 lần
+16:26:36.561  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:36.561  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:37.763  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:38.167  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:38.173  trả lại màn hình khóa gốc
+16:26:38.191  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:38.379  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:39.827  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 32 ms
+16:26:39.847  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 53 ms
+16:26:39.851  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:39.862  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:40.043  iOS ngắt tấm nền: giữ lại
+16:26:40.045  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:40.170  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.1 giây CPU và thức 146 lần
+16:26:40.211  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:40.212  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:41.413  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:41.815  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:41.823  trả lại màn hình khóa gốc
+16:26:41.846  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:42.041  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:43.480  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 33 ms
+16:26:43.500  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 53 ms
+16:26:43.504  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:43.511  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:43.695  iOS ngắt tấm nền: giữ lại
+16:26:43.696  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:43.819  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.1 giây CPU và thức 146 lần
+16:26:43.863  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:43.863  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:45.064  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:45.464  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:45.473  trả lại màn hình khóa gốc
+16:26:45.498  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:45.686  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:47.142  hình nền: lấy từ cửa sổ hình nền, cỡ 2.00, 41 ms
+16:26:47.176  hình nền: thu vào hình tròn, mờ 2.7 điểm, xong sau 76 ms
+16:26:47.182  hình tròn: tâm 188,117 bán kính 79; cụm đồng hồ 61...194, dịch +149
+16:26:47.197  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:26:47.379  iOS ngắt tấm nền: giữ lại
+16:26:47.380  iOS: màn hình -> hệ số 0.00 (nguồn 3)
+16:26:47.471  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.2 giây CPU và thức 148 lần
+16:26:47.561  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:26:47.562  hiện AOD: màn hình khóa thật, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:26:48.763  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:26:49.169  iOS đổi chế độ tấm nền -> 0 trong 0.00s: giữ mức AOD
+16:26:49.179  trả lại màn hình khóa gốc
+16:26:49.199  iOS: màn hình -> hệ số 0.01 (nguồn 3)
+16:26:49.387  iOS: màn hình -> hệ số 1.00 (nguồn 3)
+16:26:51.174  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.1 giây CPU và thức 152 lần
+
+Màn hình khóa lúc hiện AOD gần nhất:
+cửa sổ SBHomeScreenWindow mức -2 mờ 1.00
+cửa sổ SBRecordingIndicatorWindow mức -1 mờ 1.00
+cửa sổ _UISystemGestureWindow mức 0 mờ 1.00
+cửa sổ SBRootSceneWindow mức 0 mờ 1.00
+cửa sổ UITextEffectsWindow mức 10 mờ 1.00
+cửa sổ _SBWallpaperWindow mức 1035 mờ 1.00
+cửa sổ UIStatusBarWindow mức 1070 mờ 1.00
+cửa sổ SSScreenshotsWindow mức 1115 mờ 1.00
+cửa sổ SBRecordingIndicatorWindow mức 1120 mờ 1.00
+cửa sổ AODWindow mức 99999 mờ 1.00
+cửa sổ SBCoverSheetWindow mức 100000 mờ 1.00
+trình phát nhạc không có onScreen=-1 dimmed=-1
+SBCoverSheetWindow 1.00 [giữ] (0,0 375x667)
+ SBFTouchPassThroughView 1.00 [giữ] (0,0 375x667)
+  SBCoverSheetPanelBackgroundContainerView 1.00 [ẩn] (0,0 375x667)
+  SBCoverSheetPositionView 1.00 [giữ] (0,0 375x667)
+   SBFTouchPassThroughView 1.00 [giữ] (0,0 375x667)
+    CSCoverSheetView 1.00 [giữ] (0,0 375x667)
+     SBUIBackgroundView 1.00 [ẩn] (0,0 375x667)
+     SBFStatusBarLegibilityView 1.00 [ẩn] (0,0 375x667)
+     SBFTouchPassThroughView 1.00 [giữ] (0,0 375x667)
+      CSFixedFooterView 1.00 [ẩn] (0,0 375x667)
+      UIVisualEffectView 1.00 [ẩn] (0,0 375x667)
+      UIView 1.00 [giữ] (0,0 375x667)
+       SBFLockScreenDateView 1.00 [giữ] (8,73 359x110)
+        SBUILegibilityLabel 1.00 [giữ] (112,0 137x84)
+         UILabel 1.00 hidden (0,0 137x84)
+         _UILegibilityView 1.00 (0,0 137x84)
+          _UILegibilityImageView 1.00 (-12,-12 161x108)
+          _UILegibilityImageView 1.00 (0,0 137x84)
+        SBFLockScreenDateSubtitleDateView 1.00 [giữ] (86,82 187x26)
+         SBUILegibilityLabel 1.00 (0,0 187x26)
+          UILabel 1.00 hidden (0,0 187x26)
+          _UILegibilityView 1.00 (0,0 187x26)
+           _UILegibilityImageView 1.00 (-12,-12 211x50)
+           _UILegibilityImageView 1.00 (0,0 187x26)
+      CSScrollView 1.00 [ẩn] (0,0 375x667)
+     SBFTouchPassThroughView 0.00 hidden [ẩn] (0,0 375x667)
+     SBFTouchPassThroughView 1.00 [ẩn] (0,0 375x667)
+  UIView 0.00 [ẩn] (0,0 96x30)
