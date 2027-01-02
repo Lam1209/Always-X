@@ -162,6 +162,15 @@ static void AODPaintGroupText(UIView *view) {
 	[self placePreview];
 }
 
+// Đổi sáng/tối lúc trang đang mở: iOS đặt lại màu của từng hàng, nên tô lại.
+- (void)traitCollectionDidChange:(UITraitCollection *)previous {
+	[super traitCollectionDidChange:previous];
+	if (previous.userInterfaceStyle == self.traitCollection.userInterfaceStyle) return;
+	dispatch_async(dispatch_get_main_queue(), ^{
+		for (UITableViewCell *cell in self.table.visibleCells) AODPaintCell(cell);
+	});
+}
+
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView {
 	if ([PSListController instancesRespondToSelector:_cmd]) [super scrollViewDidScroll:scrollView];
 	if (scrollView == self.table) [self placePreview];

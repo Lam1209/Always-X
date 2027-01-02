@@ -1789,6 +1789,7 @@ static CGFloat AODPaperShade(void) {
 	CAGradientLayer *_mask;
 	UIView *_shade;
 	BOOL _closed;        
+	CGPoint _offset;     
 	BOOL _rising;
 }
 
@@ -1858,6 +1859,8 @@ static CGFloat AODPaperShade(void) {
 
 - (void)closeCircleWithin:(CFTimeInterval)duration {
 	_closed = YES;
+	CGPoint target = CGPointMake(CGRectGetMidX(self.bounds) + _offset.x, CGRectGetMidY(self.bounds) + _offset.y);
+	[UIView animateWithDuration:duration * 0.6 delay:duration * 0.4 options:UIViewAnimationOptionCurveEaseInOut animations:^{ self->_disc.center = target; } completion:nil];
 	AODRunCircle(_mask, @[_picture, _soft], gCircle.shape, self.bounds.size, YES, 0.014, duration);
 	[self softenWithin:duration * 0.6];
 }
@@ -1866,10 +1869,9 @@ static CGFloat AODPaperShade(void) {
 	CGPoint middle = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
 	AODCircle circle = gCircle.on ? gCircle.shape : (AODCircle){ middle, 79.0, 0.0 };  
 	AODRunCircle(_mask, @[_picture, _soft], circle, self.bounds.size, NO, 0.1, duration);
-	[UIView animateWithDuration:duration * 0.5 delay:0.0 options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState animations:^{
-		self->_soft.alpha = 0.0;
-		self->_disc.center = middle;
-	} completion:nil];
+	
+	[UIView animateWithDuration:duration * 0.2 delay:0.0 options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState animations:^{ self->_disc.center = middle; } completion:nil];
+	[UIView animateWithDuration:duration * 0.5 delay:0.0 options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState animations:^{ self->_soft.alpha = 0.0; } completion:nil];
 }
 
 - (instancetype)initWithFrame:(CGRect)frame picture:(UIImage *)picture {
@@ -1909,6 +1911,8 @@ static CGFloat AODPaperShade(void) {
 }
 
 - (void)moveBy:(CGPoint)offset {
+	_offset = offset;
+	if (_circle && !_closed) return;
 	if (_stays) (_disc ?: _picture).center = CGPointMake(CGRectGetMidX(self.bounds) + offset.x, CGRectGetMidY(self.bounds) + offset.y);
 }
 
@@ -3092,7 +3096,7 @@ free(_methods);
 _searchedClass = class_getSuperclass(_searchedClass);
 }
 }
-@class MRUNowPlayingViewController; @class SpringBoard; @class BLSHBacklightOSInterfaceProvider; @class SBBacklightController; @class MTMaterialView; @class CSComplicationContainerViewController; @class SBBacklightPlatformProvider; @class CSActivityItemViewController; @class SBDefaultProximityBacklightPolicy; 
+@class MRUNowPlayingViewController; @class SBBacklightController; @class BLSHBacklightOSInterfaceProvider; @class CSActivityItemViewController; @class SBBacklightPlatformProvider; @class CSComplicationContainerViewController; @class SpringBoard; @class SBDefaultProximityBacklightPolicy; @class MTMaterialView; 
 
 
 
@@ -3282,7 +3286,7 @@ static void _logos_method$ProximityGuard$SBDefaultProximityBacklightPolicy$proxi
 
 
 
-static __attribute__((constructor)) void _logosLocalCtor_f097c597(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
+static __attribute__((constructor)) void _logosLocalCtor_f5408a2c(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
 	@autoreleasepool {
 		NSOperatingSystemVersion iOS15 = {15, 0, 0};
 		if (![[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:iOS15]) return;
