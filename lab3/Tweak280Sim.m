@@ -1840,29 +1840,19 @@ static CGFloat AODPaperShade(void) {
 }
 
 - (void)closeCircleWithin:(CFTimeInterval)duration {
-	AODCircle circle = gCircle.shape;
-	CGSize size = self.bounds.size;
-	
-	AODSetCircleMask(_mask, circle.center, AODCircleCovering(circle.center, size), 0.1, 0.0, nil);
-	AODSetCircleMask(_mask, circle.center, circle.radius, 0.014, duration, AODCircleCloseCurve());
-	void (^shrink)(void) = ^{ self->_picture.transform = self->_soft.transform = AODPictureInCircle(circle, size); };
-	if (duration <= 0.0) {
-		shrink();
-		_soft.alpha = 1.0;
-		return;
-	}
-	AODAnimateAlong(AODCircleCloseCurve(), duration, shrink, nil);
-	[UIView animateWithDuration:duration * 0.6 delay:0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{ self->_soft.alpha = 1.0; } completion:nil];
+	AODRunCircle(_mask, @[_picture, _soft], gCircle.shape, self.bounds.size, YES, 0.014, duration);
+	if (duration <= 0.0) _soft.alpha = 1.0;
+	else [UIView animateWithDuration:duration * 0.6 delay:0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{ self->_soft.alpha = 1.0; } completion:nil];
 }
 
 - (void)openCircleWithin:(CFTimeInterval)duration {
-	CGPoint middle = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds)), center = gCircle.on ? gCircle.shape.center : middle;
-	AODSetCircleMask(_mask, center, AODCircleCovering(center, self.bounds.size), 0.1, duration, AODCircleOpenCurve());
-	AODAnimateAlong(AODCircleOpenCurve(), duration, ^{
-		self->_picture.transform = self->_soft.transform = CGAffineTransformIdentity;
+	CGPoint middle = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
+	AODCircle circle = gCircle.on ? gCircle.shape : (AODCircle){ middle, 79.0, 0.0 };  
+	AODRunCircle(_mask, @[_picture, _soft], circle, self.bounds.size, NO, 0.1, duration);
+	[UIView animateWithDuration:duration * 0.5 delay:0.0 options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState animations:^{
+		self->_soft.alpha = 0.0;
 		self->_disc.center = middle;
-	}, nil);
-	[UIView animateWithDuration:duration * 0.5 delay:0.0 options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState animations:^{ self->_soft.alpha = 0.0; } completion:nil];
+	} completion:nil];
 }
 
 - (instancetype)initWithFrame:(CGRect)frame picture:(UIImage *)picture {
@@ -3078,7 +3068,7 @@ free(_methods);
 _searchedClass = class_getSuperclass(_searchedClass);
 }
 }
-@class CSActivityItemViewController; @class SBDefaultProximityBacklightPolicy; @class SpringBoard; @class MTMaterialView; @class MRUNowPlayingViewController; @class BLSHBacklightOSInterfaceProvider; @class CSComplicationContainerViewController; @class SBBacklightController; @class SBBacklightPlatformProvider; 
+@class MRUNowPlayingViewController; @class SBDefaultProximityBacklightPolicy; @class CSComplicationContainerViewController; @class BLSHBacklightOSInterfaceProvider; @class SpringBoard; @class CSActivityItemViewController; @class SBBacklightPlatformProvider; @class SBBacklightController; @class MTMaterialView; 
 
 
 
@@ -3268,7 +3258,7 @@ static void _logos_method$ProximityGuard$SBDefaultProximityBacklightPolicy$proxi
 
 
 
-static __attribute__((constructor)) void _logosLocalCtor_d2fef630(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
+static __attribute__((constructor)) void _logosLocalCtor_26cd00c7(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
 	@autoreleasepool {
 		NSOperatingSystemVersion iOS15 = {15, 0, 0};
 		if (![[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:iOS15]) return;

@@ -461,19 +461,16 @@ static const CGFloat kZoom = 0.97;  // cùng mức lùi với tweak
 	CGAffineTransform move = CGAffineTransformMakeTranslation(_shift.x, _shift.y);
 	CGAffineTransform paper = CGAffineTransformScale(stays ? move : CGAffineTransformIdentity, _values.sink ? zoom : 1.0, _values.sink ? zoom : 1.0);
 	AODCircle circle = [self circle];
-	void (^movePaper)(void) = ^{ self->_sharp.transform = self->_soft.transform = round ? AODPictureInCircle(circle, self->_screen.bounds.size) : paper; };
+	void (^movePaper)(void) = ^{ self->_sharp.transform = self->_soft.transform = round ? AODPictureAtRadius(circle, self->_screen.bounds.size, circle.radius) : paper; };
 	void (^moveClock)(void) = ^{ self->_clock.transform = CGAffineTransformScale(round ? CGAffineTransformTranslate(move, 0.0, circle.clockMove) : move, zoom, zoom); };
 	BOOL turning = screen != AODScreenOff && round != _round && duration > 0.0 && !UIAccessibilityIsReduceMotionEnabled();
-	if (screen != AODScreenOff) {
-		CGFloat covering = AODCircleCovering(circle.center, _screen.bounds.size);
-		if (turning && round) AODSetCircleMask(_mask, circle.center, covering, 0.1, 0.0, nil);
-		AODSetCircleMask(_mask, circle.center, round ? circle.radius : covering, round ? 0.03 : 0.1, turning ? round ? kCircleClose : kCircleOpen : 0.0, round ? AODCircleCloseCurve() : AODCircleOpenCurve());
-		_round = round;
-	}
 	if (turning) {
-		AODAnimateAlong(round ? AODCircleCloseCurve() : AODCircleOpenCurve(), round ? kCircleClose : kCircleOpen, movePaper, nil);
+		AODRunCircle(_mask, @[_sharp, _soft], circle, _screen.bounds.size, round, 0.03, round ? kCircleClose : kCircleOpen);
 		AODAnimateAlong(round ? AODClockMoveCurve() : AODCircleOpenCurve(), round ? kCircleClose : kCircleOpen, moveClock, nil);
+	} else if (round || (_round && screen != AODScreenOff)) {
+		AODSetCircleMask(_mask, circle.center, round ? circle.radius : AODCircleCovering(circle.center, _screen.bounds.size), round ? 0.03 : 0.1, 0.0, nil);
 	}
+	if (screen != AODScreenOff) _round = round;
 	void (^changes)(void) = ^{
 		self->_dim.alpha = dim;
 		if (screen == AODScreenOff) return;  // tắt hẳn: chỉ phủ đen, bên dưới giữ nguyên
