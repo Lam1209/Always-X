@@ -6,7 +6,7 @@ static id giaTri(NSString *k) { CFPreferencesAppSynchronize(CFSTR("com.aodx.twea
 static NSString *moiCaiDat(void) { CFPreferencesAppSynchronize(CFSTR("com.aodx.tweak")); NSDictionary *d = CFBridgingRelease(CFPreferencesCopyMultiple(NULL, CFSTR("com.aodx.tweak"), kCFPreferencesCurrentUser, kCFPreferencesAnyHost)); return [[d description] stringByReplacingOccurrencesOfString:@"\n" withString:@" "]; }
 static BOOL nenSang(void) { return !tamNenNgat && realGet() > 0.05f; }
 static BOOL nenToi(void) { return tamNenNgat || realGet() <= 0.001f; }
-#define MACDINH @"enabled": @1, @"notifications": @1, @"pocketMode": @1, @"saver": @0, @"nightOff": @0, @"duration": @0, @"pixelShift": @1, @"shiftInterval": @60, @"lowBatteryOff": @1
+#define MACDINH @"style": @0, @"enabled": @1, @"notifications": @1, @"pocketMode": @1, @"saver": @0, @"nightOff": @0, @"duration": @0, @"pixelShift": @1, @"shiftInterval": @60, @"lowBatteryOff": @1
 static NSDictionary *cung(NSDictionary *them) { NSMutableDictionary *d = [@{MACDINH} mutableCopy]; [d addEntriesFromDictionary:them]; return d; }
 
 // ---- Pocket Mode với bộ nhận biết túi quần của iOS (như iPhone X của chủ máy)
