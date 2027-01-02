@@ -21,6 +21,7 @@
 
 
 
+
 #import <UIKit/UIKit.h>
 #import <CoreMotion/CoreMotion.h>
 #import <QuartzCore/QuartzCore.h>
@@ -33,6 +34,7 @@
 #import <os/lock.h>
 #import <dlfcn.h>
 #import <math.h>
+#import "AODCircle.h"
 
 #pragma mark - API riêng của iOS
 
@@ -214,6 +216,8 @@ static struct {
 	BOOL wallpaperBlur;       
 	float wallpaperSoftness;  
 	float wallpaperLight;     
+	BOOL wallpaperCircle;     
+	BOOL clockAbove;          
 	BOOL wallpaperSink;       
 	NSInteger timeFormat;     
 	float brightness;         
@@ -240,10 +244,12 @@ static void AODLoadPreferences(void) {
 	P.enabled       = AODPreference(@"enabled", 1, 0, 1) > 0;
 	P.style         = (AODStyle)AODPreference(@"style", 0, 0, 1);
 	P.notifications = AODPreference(@"notifications", 0, 0, 1) > 0;
-	P.wallpaperBlur  = AODPreference(@"wallpaperBlur", 0, 0, 1) > 0;
+	P.wallpaperCircle = AODPreference(@"wallpaperCircle", 0, 0, 1) > 0;
+	P.clockAbove     = AODPreference(@"circleClock", 0, 0, 1) > 0;
+	P.wallpaperBlur  = !P.wallpaperCircle && AODPreference(@"wallpaperBlur", 0, 0, 1) > 0;
 	P.wallpaperSoftness = (float)AODPreference(@"wallpaperSoftness", 25, 0, 100);
 	P.wallpaperLight = (float)AODPreference(@"wallpaperLight", 35, 10, 70);
-	P.wallpaperSink  = AODPreference(@"wallpaperSink", 0, 0, 1) > 0;
+	P.wallpaperSink  = !P.wallpaperCircle && AODPreference(@"wallpaperSink", 0, 0, 1) > 0;
 	P.timeFormat    = (NSInteger)AODPreference(@"timeFormat", 0, 0, 2);
 	P.brightness    = (float)AODPreference(@"brightness", 12, 1, 40);
 	P.duration      = (NSInteger)AODPreference(@"duration", 0, 0, 3600);
@@ -693,9 +699,10 @@ static const CFTimeInterval kReturnTime = 0.35;
 static const CFTimeInterval kReturnWithWallpaper = 0.45; 
 static const CFTimeInterval kClockTime = 0.45; 
 
-static NSString *const kHide = @"aodx.hide", *const kShow = @"aodx.show", *const kZoom = @"aodx.zoom";
+static NSString *const kHide = @"aodx.hide", *const kShow = @"aodx.show", *const kZoom = @"aodx.zoom", *const kMove = @"aodx.move";
 
 static void AODReturnWallpaper(CGFloat zoom, CGPoint offset, UIImage *edge, CFTimeInterval duration);
+static UIView *AODFindView(UIView *view, NSString *name, BOOL visible, NSInteger depth);
 
 static CABasicAnimation *AODAnimation(NSString *keyPath, id from, id to, CFTimeInterval duration) {
 	CABasicAnimation *animation = [CABasicAnimation animationWithKeyPath:keyPath];
@@ -723,11 +730,22 @@ static void AODRelease(CALayer *layer, NSString *key, NSString *keyPath, CFTimeI
 }
 
 
-static void AODReturnLayer(CALayer *layer, CGFloat zoom, CGFloat x, CGFloat y, CFTimeInterval duration) {
-	[layer addAnimation:AODAnimation(@"transform.scale", @(zoom), nil, duration) forKey:kZoom];
-	[layer addAnimation:AODAnimation(@"transform.translation.x", @(x), nil, duration) forKey:@"aodx.x"];
-	[layer addAnimation:AODAnimation(@"transform.translation.y", @(y), nil, duration) forKey:@"aodx.y"];
+static void AODReturnLayer(CALayer *layer, CGFloat zoom, CGFloat x, CGFloat y, CFTimeInterval duration, CAMediaTimingFunction *curve) {
+	NSArray<CABasicAnimation *> *animations = @[AODAnimation(@"transform.scale", @(zoom), nil, duration), AODAnimation(@"transform.translation.x", @(x), nil, duration), AODAnimation(@"transform.translation.y", @(y), nil, duration)];
+	NSArray<NSString *> *keys = @[kZoom, @"aodx.x", @"aodx.y"];
+	for (NSUInteger i = 0; i < keys.count; i++) {
+		if (curve) animations[i].timingFunction = curve;
+		[layer addAnimation:animations[i] forKey:keys[i]];
+	}
 }
+
+
+static struct {
+	BOOL on;
+	AODCircle shape;
+	CGFloat widgetMove, listMove;
+} gCircle;
+
 
 
 static id AODPart(id owner, SEL getter, const char *ivar, Class expected) {
@@ -1000,6 +1018,7 @@ static CGFloat AODCardRadius(UIView *glass) {
 - (void)recordLayout;
 - (NSString *)layoutDescription;
 - (void)darkenCardsWithFade:(CFTimeInterval)fade;
+- (NSArray<UIView *> *)viewsToKeep;
 @end
 
 static __weak AODStage *gRaisedStage;  
@@ -1024,6 +1043,9 @@ static void AODCardsChanged(void) {
 	UIColor *_clockColor;                       
 	CGFloat _originalLevel;
 	NSHashTable<CALayer *> *_hiddenLayers, *_shownLayers;
+	NSHashTable<CALayer *> *_lateLayers;  
+	NSHashTable<UIView *> *_movedViews;   
+	BOOL _steppedBack;
 	NSHashTable<UIView *> *_unhiddenViews;
 	__weak UIVisualEffectView *_wakeEffect;  
 	BOOL _lowering;
@@ -1044,6 +1066,8 @@ static void AODCardsChanged(void) {
 	_shownLayers = [NSHashTable weakObjectsHashTable];
 	_unhiddenViews = [NSHashTable weakObjectsHashTable];
 	_cards = [NSMapTable weakToStrongObjectsMapTable];
+	_lateLayers = [NSHashTable weakObjectsHashTable];
+	_movedViews = [NSHashTable weakObjectsHashTable];
 	return self;
 }
 
@@ -1070,6 +1094,28 @@ static void AODCardsChanged(void) {
 - (void)stepBackWithin:(CFTimeInterval)duration {
 	CALayer *layer = _coverWindow.layer;
 	if (_raised && ![layer animationForKey:kZoom]) AODHold(layer, kZoom, @"transform.scale", @1, @(kClockZoom), duration);
+	if (!_raised) return;
+	_steppedBack = YES;
+	[self makeRoomWithin:duration > 0.0 ? kCircleClose : 0.0];
+}
+
+
+- (void)makeRoomWithin:(CFTimeInterval)duration {
+	if (!gCircle.on) return;
+	UIView *clock = AODClockView(), *list = AODList().viewIfLoaded;
+	for (UIView *view in self.viewsToKeep) {
+		CGFloat move = view == clock ? gCircle.shape.clockMove : view == list ? gCircle.listMove : gCircle.widgetMove;
+		if (fabs(move) < 0.5 || [view.layer animationForKey:kMove]) continue;
+		BOOL carried = NO;  
+		for (UIView *moved in _movedViews) carried = carried || (moved != view && [view isDescendantOfView:moved]);
+		if (carried) continue;
+		CABasicAnimation *animation = AODAnimation(@"transform.translation.y", @0, @(move), duration);
+		animation.timingFunction = AODClockMoveCurve();
+		animation.fillMode = kCAFillModeForwards;
+		animation.removedOnCompletion = NO;
+		[view.layer addAnimation:animation forKey:kMove];
+		[_movedViews addObject:view];
+	}
 }
 
 
@@ -1181,6 +1227,7 @@ static void AODCardsChanged(void) {
 	if (dateLine && !replaced) [self keepVisible:dateLine.layer];
 	[self whitenClock];
 	[self darkenCardsWithFade:fade];
+	if (_steppedBack) [self makeRoomWithin:0.0];  
 }
 
 - (void)darkenCardsWithFade:(CFTimeInterval)fade {
@@ -1340,14 +1387,21 @@ static void AODCardsChanged(void) {
 	AODRestoreMusicRate();
 	gKeepWidgets = NO;  
 	if (!_raised) return;
-	_raised = NO;
+	_raised = _steppedBack = NO;
 	_lowering = YES;
 	[self removeCardsWithFade:0.25];
 	[self restoreClockColor];
 	[self updateClock];
 
 	[self returnFromDistance];
+	
+	UIView *floating = gCircle.on ? AODFindView(_coverWindow, @"PBUIPosterFloatingLayerReplica", NO, 8) : nil;
 	for (CALayer *layer in _hiddenLayers.allObjects) {
+		UIView *owner = [layer.delegate isKindOfClass:[UIView class]] ? (UIView *)layer.delegate : nil;
+		if (floating && owner && [floating isDescendantOfView:owner]) {
+			[_lateLayers addObject:layer];
+			continue;
+		}
 		UIVisualEffectView *effect = (UIVisualEffectView *)layer.delegate;
 		if (_wallpaperStays && [effect isKindOfClass:[UIVisualEffectView class]] && CGSizeEqualToSize(effect.bounds.size, _coverWindow.bounds.size)) {
 			_wakeEffect = effect;  
@@ -1374,17 +1428,31 @@ static void AODCardsChanged(void) {
 	CALayer *root = window.layer;
 	CGFloat zoom = [root animationForKey:kZoom] ? [[(root.presentationLayer ?: root) valueForKeyPath:@"transform.scale"] doubleValue] : 1.0;
 	CGFloat dx = root.sublayerTransform.m41, dy = root.sublayerTransform.m42;
-	CFTimeInterval duration = _wallpaperEdge ? kReturnWithWallpaper : kReturnTime;
+	CFTimeInterval duration = gCircle.on ? kCircleOpen : _wallpaperEdge ? kReturnWithWallpaper : kReturnTime;
+	CAMediaTimingFunction *curve = gCircle.on ? AODCircleOpenCurve() : nil;
 	[root removeAnimationForKey:kZoom];
 	root.sublayerTransform = CATransform3DIdentity;
 
 	NSMutableSet<UIView *> *parts = [NSMutableSet set];
 	for (UIView *view in self.viewsToKeep) [parts addObject:[self movablePartAround:view]];
+	NSMapTable<UIView *, NSNumber *> *moves = [NSMapTable strongToStrongObjectsMapTable];
+	for (UIView *view in _movedViews.allObjects) {
+		CGFloat move = [view.layer animationForKey:kMove] ? [[(view.layer.presentationLayer ?: view.layer) valueForKeyPath:@"transform.translation.y"] doubleValue] : 0.0;
+		[view.layer removeAnimationForKey:kMove];
+		if ([parts containsObject:view]) {
+			[moves setObject:@(move) forKey:view];  
+		} else if (move != 0.0) {
+			CABasicAnimation *animation = AODAnimation(@"transform.translation.y", @(move), nil, duration);
+			animation.timingFunction = AODCircleOpenCurve();
+			[view.layer addAnimation:animation forKey:kMove];
+		}
+	}
+	[_movedViews removeAllObjects];
 	CGPoint middle = CGPointMake(CGRectGetMidX(window.bounds), CGRectGetMidY(window.bounds));
 	for (UIView *part in parts) {
 		CGPoint center = [part.superview convertPoint:part.center toView:window];
-		CGFloat x = (zoom - 1.0) * (center.x - middle.x) + zoom * dx, y = (zoom - 1.0) * (center.y - middle.y) + zoom * dy;
-		AODReturnLayer(part.layer, zoom, x, y, duration);
+		CGFloat x = (zoom - 1.0) * (center.x - middle.x) + zoom * dx, y = (zoom - 1.0) * (center.y - middle.y) + zoom * (dy + [moves objectForKey:part].doubleValue);
+		AODReturnLayer(part.layer, zoom, x, y, duration, curve);
 	}
 	if (_wallpaperEdge) AODReturnWallpaper(zoom, CGPointMake(zoom * dx, zoom * dy), _wallpaperEdge, duration);
 }
@@ -1416,6 +1484,8 @@ static void AODCardsChanged(void) {
 	_generation++;
 	AODRelease(_wakeEffect.layer, kHide, @"opacity", _wakeEffect.effect ? 0.2 : 0.0);
 	_wakeEffect = nil;
+	for (CALayer *layer in _lateLayers.allObjects) AODRelease(layer, kHide, @"opacity", 0.1);
+	[_lateLayers removeAllObjects];
 	[self restoreLevel];
 	[self releaseShownLayers];
 	[_unhiddenViews removeAllObjects];
@@ -1426,7 +1496,9 @@ static void AODCardsChanged(void) {
 	[self finishLowering];
 	[self restWidgets];
 	if (!_raised) return;
-	_raised = NO;
+	_raised = _steppedBack = NO;
+	for (UIView *view in _movedViews.allObjects) [view.layer removeAnimationForKey:kMove];
+	[_movedViews removeAllObjects];
 	[self removeCardsWithFade:0.0];
 	[self restoreClockColor];
 	for (CALayer *layer in _hiddenLayers.allObjects) [layer removeAnimationForKey:kHide];
@@ -1672,7 +1744,7 @@ static UIImage *AODWallpaperImage(BOOL locked, CGFloat scale) {
 		image = AODDrawWallpaper(window, floating, scale);
 		source = floating ? @"cửa sổ hình nền + phần nổi" : @"cửa sổ hình nền";
 	}
-	if (gWallpaperVanishes && P.wallpaperBlur) {
+	if (gWallpaperVanishes && (P.wallpaperBlur || P.wallpaperCircle)) {
 		
 		static UIImage *last = nil;
 		if (image) {
@@ -1690,6 +1762,7 @@ static UIImage *AODWallpaperImage(BOOL locked, CGFloat scale) {
 
 @interface AODPaperView : UIView
 + (instancetype)paperWithFrame:(CGRect)frame;
+@property (nonatomic, readonly) BOOL circle;  
 @property (nonatomic, readonly) BOOL stays;  
 @property (nonatomic, readonly) UIImage *edge;  
 - (void)sinkWithin:(CFTimeInterval)duration;
@@ -1711,11 +1784,15 @@ static CGFloat AODPaperShade(void) {
 
 @implementation AODPaperView {
 	UIImageView *_picture;
+	UIImageView *_soft;  
+	UIView *_disc;       
+	CAGradientLayer *_mask;
 	UIView *_shade;
 	BOOL _rising;
 }
 
 + (instancetype)paperWithFrame:(CGRect)frame {
+	if (P.wallpaperCircle) return [self circlePaperWithFrame:frame];
 	if (!P.wallpaperBlur && !P.wallpaperSink) return nil;
 	CFTimeInterval start = CACurrentMediaTime();
 	
@@ -1732,6 +1809,60 @@ static CGFloat AODPaperShade(void) {
 	}
 	AODLog(@"hình nền: mờ %.1f điểm, xong sau %.0f ms", blur, (CACurrentMediaTime() - start) * 1000.0);
 	return paper;
+}
+
+
++ (instancetype)circlePaperWithFrame:(CGRect)frame {
+	CFTimeInterval start = CACurrentMediaTime();
+	CGFloat blur = AODPaperBlur(), scale = MIN(2.0, [UIScreen mainScreen].scale);
+	UIImage *image = AODWallpaperImage(YES, scale), *sharp = image ? AODPaperImage(image, 0.0, scale) : nil, *soft = sharp ? AODPaperImage(image, blur, 1.0) : nil;
+	if (!soft) return nil;
+	AODPaperView *paper = [[self alloc] initWithFrame:frame picture:sharp];
+	[paper makeCircleWithSoftPicture:soft];
+	AODLog(@"hình nền: thu vào hình tròn, mờ %.1f điểm, xong sau %.0f ms", blur, (CACurrentMediaTime() - start) * 1000.0);
+	return paper;
+}
+
+- (void)makeCircleWithSoftPicture:(UIImage *)soft {
+	_circle = _stays = YES;
+	_edge = nil;
+	_disc = [[UIView alloc] initWithFrame:self.bounds];
+	_soft = [[UIImageView alloc] initWithImage:soft];
+	_soft.frame = _picture.frame;
+	_soft.alpha = 0.0;
+	[_disc addSubview:_picture];
+	[_disc addSubview:_soft];
+	[self insertSubview:_disc atIndex:0];
+	_mask = AODNewCircleMask(self.bounds);
+	_disc.layer.mask = _mask;
+	CGPoint middle = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
+	AODSetCircleMask(_mask, middle, AODCircleCovering(middle, self.bounds.size), 0.1, 0.0, nil);
+}
+
+- (void)closeCircleWithin:(CFTimeInterval)duration {
+	AODCircle circle = gCircle.shape;
+	CGSize size = self.bounds.size;
+	
+	AODSetCircleMask(_mask, circle.center, AODCircleCovering(circle.center, size), 0.1, 0.0, nil);
+	AODSetCircleMask(_mask, circle.center, circle.radius, 0.014, duration, AODCircleCloseCurve());
+	void (^shrink)(void) = ^{ self->_picture.transform = self->_soft.transform = AODPictureInCircle(circle, size); };
+	if (duration <= 0.0) {
+		shrink();
+		_soft.alpha = 1.0;
+		return;
+	}
+	AODAnimateAlong(AODCircleCloseCurve(), duration, shrink, nil);
+	[UIView animateWithDuration:duration * 0.6 delay:0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{ self->_soft.alpha = 1.0; } completion:nil];
+}
+
+- (void)openCircleWithin:(CFTimeInterval)duration {
+	CGPoint middle = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds)), center = gCircle.on ? gCircle.shape.center : middle;
+	AODSetCircleMask(_mask, center, AODCircleCovering(center, self.bounds.size), 0.1, duration, AODCircleOpenCurve());
+	AODAnimateAlong(AODCircleOpenCurve(), duration, ^{
+		self->_picture.transform = self->_soft.transform = CGAffineTransformIdentity;
+		self->_disc.center = middle;
+	}, nil);
+	[UIView animateWithDuration:duration * 0.5 delay:0.0 options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState animations:^{ self->_soft.alpha = 0.0; } completion:nil];
 }
 
 - (instancetype)initWithFrame:(CGRect)frame picture:(UIImage *)picture {
@@ -1751,6 +1882,7 @@ static CGFloat AODPaperShade(void) {
 }
 
 - (void)sinkWithin:(CFTimeInterval)duration {
+	if (_circle) return [self closeCircleWithin:duration > 0.0 ? kCircleClose : 0.0];
 	[UIView animateWithDuration:duration delay:0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{
 		if (P.wallpaperSink) self->_picture.transform = CGAffineTransformMakeScale(kClockZoom, kClockZoom);
 		self->_shade.alpha = self->_stays ? AODPaperShade() : 1.0;
@@ -1761,6 +1893,7 @@ static CGFloat AODPaperShade(void) {
 
 - (void)riseWithin:(CFTimeInterval)duration {
 	_rising = YES;
+	if (_circle) return [self openCircleWithin:duration];
 	[UIView animateWithDuration:duration delay:0.0 options:UIViewAnimationOptionCurveEaseInOut | UIViewAnimationOptionBeginFromCurrentState animations:^{
 		self->_picture.transform = CGAffineTransformIdentity;
 		self->_picture.center = CGPointMake(CGRectGetMidX(self.bounds), CGRectGetMidY(self.bounds));
@@ -1769,7 +1902,7 @@ static CGFloat AODPaperShade(void) {
 }
 
 - (void)moveBy:(CGPoint)offset {
-	if (_stays) _picture.center = CGPointMake(CGRectGetMidX(self.bounds) + offset.x, CGRectGetMidY(self.bounds) + offset.y);
+	if (_stays) (_disc ?: _picture).center = CGPointMake(CGRectGetMidX(self.bounds) + offset.x, CGRectGetMidY(self.bounds) + offset.y);
 }
 
 @end
@@ -1790,14 +1923,58 @@ static void AODReturnWallpaper(CGFloat zoom, CGPoint offset, UIImage *edge, CFTi
 	CGPoint middle = CGPointMake(CGRectGetMidX(window.bounds), CGRectGetMidY(window.bounds));
 	for (UIView *view in window.subviews) {
 		CGFloat x = (zoom - 1.0) * (view.center.x - middle.x) + offset.x, y = (zoom - 1.0) * (view.center.y - middle.y) + offset.y;
-		AODReturnLayer(view.layer, zoom, x, y, duration);
+		AODReturnLayer(view.layer, zoom, x, y, duration, nil);
 	}
 	
 	UIView *floating = AODFindView(AODCoverSheet().viewIfLoaded.window, @"PBUIPosterFloatingLayerReplica", NO, 8);
-	AODReturnLayer(floating.layer, zoom, offset.x, offset.y, duration);
+	AODReturnLayer(floating.layer, zoom, offset.x, offset.y, duration, nil);
 	dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)((duration + 0.1) * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
 		[border removeFromSuperview];
 	});
+}
+
+#pragma mark - Chỗ của hình tròn
+
+
+static CGRect AODContentRect(UIView *view, UIWindow *window) {
+	CGRect whole = CGRectNull;
+	for (UIView *subview in view.subviews) {
+		if (!subview.hidden) whole = CGRectUnion(whole, AODContentRect(subview, window));
+	}
+	if (!CGRectIsNull(whole) || view.bounds.size.width < 2.0 || view.bounds.size.height < 2.0) return whole;
+	BOOL drawn = view.layer.contents || view.layer.sublayers.count || [view isKindOfClass:[UILabel class]];
+	return drawn ? [view convertRect:view.bounds toView:window] : CGRectNull;
+}
+
+
+static void AODPlanCircleNow(void) {
+	UIView *clock = AODClockView();
+	UIWindow *window = clock.window;
+	CGSize screen = [UIScreen mainScreen].bounds.size;
+	CGFloat top = MAX(20.0, window.safeAreaInsets.top);
+	CGRect cluster = window ? AODContentRect(clock, window) : CGRectNull;
+	if (!CGRectIsNull(cluster)) cluster = CGRectIntersection(cluster, (CGRect){ CGPointZero, screen });
+	BOOL measured = cluster.size.height > 40.0 && cluster.size.height < screen.height * 0.5;  
+	if (!measured) cluster = CGRectMake(0.0, top + 44.0, screen.width, 130.0);
+
+	
+	UIViewController *widgets = AODPart(AODCoverSheet(), @selector(complicationContainerViewController), "_complicationContainerViewController", [UIViewController class]);
+	UIView *row = widgets.viewIfLoaded;
+	CGRect rowRect = row && window && row.window == window ? AODContentRect(row, window) : CGRectNull;
+	BOOL together = rowRect.size.height > 10.0 && CGRectGetMinY(rowRect) < CGRectGetMaxY(cluster) + 60.0 && CGRectGetMaxY(rowRect) > CGRectGetMinY(cluster) - 60.0;
+	if (together) cluster = CGRectUnion(cluster, rowRect);
+
+	gCircle.on = YES;
+	gCircle.shape = AODPlanCircle(screen, top, cluster, P.clockAbove);
+	gCircle.widgetMove = together ? gCircle.shape.clockMove : 0.0;
+	gCircle.listMove = 0.0;
+	if (!AODClockDisplay()) {
+		
+		CGFloat bottom = MAX(CGRectGetMaxY(cluster) + gCircle.shape.clockMove, gCircle.shape.center.y + gCircle.shape.radius + 8.0);
+		gCircle.listMove = MAX(0.0, bottom - CGRectGetMaxY(cluster));
+	}
+	AODLog(@"hình tròn: tâm %.0f,%.0f bán kính %.0f; cụm đồng hồ %.0f...%.0f%@%@, dịch %+.0f", gCircle.shape.center.x, gCircle.shape.center.y, gCircle.shape.radius,
+		CGRectGetMinY(cluster), CGRectGetMaxY(cluster), measured ? @"" : @" (ước chừng)", together ? @" gồm widget" : @"", gCircle.shape.clockMove);
 }
 
 #pragma mark - Bộ điều phối
@@ -2091,6 +2268,7 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 		
 		[self showBlackWindowWithFade:paper ? gSinkTime * 0.4 : gSinkTime];
 		[self layPaper:paper];
+		if (paper.circle) AODPlanCircleNow();
 		[paper sinkWithin:gSinkTime];
 		if (P.style == AODStyleApple && fromLockScreen && [_stage raiseFromLockScreen:YES]) [_stage stepBackWithin:gSinkTime];
 		
@@ -2113,6 +2291,7 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 	[self keepPanelLit];
 	gPanelFade = kClockTime;
 	AODReclaimPanel(gPanelFade);
+	if (_paper.circle) AODPlanCircleNow();
 	[_stage stepBackWithin:kClockTime];
 	AODWindow *window = _window;
 	[UIView animateWithDuration:kFrontTime delay:0.0 options:UIViewAnimationOptionBeginFromCurrentState animations:^{ window.alpha = 1.0; } completion:nil];
@@ -2123,11 +2302,15 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 
 
 - (void)raisePaperLate {
-	if (_paper || !_stage.raised || !P.wallpaperBlur || gWallpaperVanishes) return;
+	if (_paper || !_stage.raised || (!P.wallpaperBlur && !P.wallpaperCircle) || gWallpaperVanishes) return;
 	AODPaperView *paper = [AODPaperView paperWithFrame:[UIScreen mainScreen].bounds];
 	if (!paper) return;
 	[self layPaper:paper];
 	AODReclaimPanel(kClockTime);
+	if (paper.circle) {
+		AODPlanCircleNow();
+		[_stage stepBackWithin:kClockTime];
+	}
 	[paper sinkWithin:0.0];
 	paper.alpha = 0.0;
 	[UIView animateWithDuration:kClockTime delay:0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{ paper.alpha = 1.0; } completion:nil];
@@ -2245,6 +2428,7 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 	_sinkPending = NO;
 	gWallpaperStays = NO;
 	[_stage lowerSilently];
+	gCircle.on = NO;
 	[self releasePower];
 }
 
@@ -2372,12 +2556,14 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 	_stage.wallpaperEdge = P.wallpaperSink ? paper.edge : nil;
 	_stage.wallpaperStays = visible && paper.stays && _stage.raised;
 	if (visible) {
-		[paper riseWithin:P.wallpaperSink ? kReturnWithWallpaper : kReturnTime];
+		BOOL circle = paper.circle && _stage.wallpaperStays;
+		[paper riseWithin:circle ? kCircleOpen : P.wallpaperSink ? kReturnWithWallpaper : kReturnTime];
 		
 		
 		if (_stage.wallpaperStays) window.windowLevel = _stage.coverLevel - 1.0;
 		_leaving = window;
-		[UIView animateWithDuration:_stage.wallpaperStays ? 0.3 : 0.2 delay:_stage.wallpaperStays ? 0.1 : 0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{
+		
+		[UIView animateWithDuration:circle ? 0.12 : _stage.wallpaperStays ? 0.3 : 0.2 delay:circle ? kCircleOpen - 0.05 : _stage.wallpaperStays ? 0.1 : 0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{
 			window.alpha = 0.0;
 		} completion:^(BOOL finished) {
 			window.hidden = YES;
@@ -2387,6 +2573,7 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 	}
 	[_stage lowerForWake];
 	_stage.wallpaperEdge = nil;
+	gCircle.on = NO;
 	[self releasePower];
 	AODLog(@"trả lại màn hình khóa gốc");
 }
@@ -2413,6 +2600,7 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 		self->_sinkPending = NO;
 		gWallpaperStays = NO;
 		[self->_stage lowerSilently];
+		gCircle.on = NO;
 		[self releasePower];
 	}];
 }
@@ -2808,7 +2996,7 @@ static void AODDisplayModeChanged(long long mode, double duration) {
 	[report appendFormat:@"API: blank=%d unblank=%d hệ số=%d/%d đọc=%d sáng=%d trạng thái=%d túi=%d tiệm cận=%d AOD gốc=%d nguồn thấp=%d\n",
 		Sys.setBlanked != NULL, Sys.willUnblank != NULL, Sys.setFactor != NULL, Sys.setFactorSilently != NULL, Sys.getFactor != NULL,
 		Sys.getBrightness != NULL, Sys.stateIsActive != NULL, Sys.pocketStateIsObscured != NULL, gProximityGuardInstalled, AODNativeIsSupported(), objc_getClass("_PMLowPowerMode") != Nil];
-	[report appendFormat:@"Hình nền: làm mờ=%d mức mờ=%.0f sáng=%.0f%% chìm=%d\n", P.wallpaperBlur, P.wallpaperSoftness, P.wallpaperLight, P.wallpaperSink];
+	[report appendFormat:@"Hình nền: làm mờ=%d mức mờ=%.0f sáng=%.0f%% chìm=%d hình tròn=%d đồng hồ ở %@\n", P.wallpaperBlur, P.wallpaperSoftness, P.wallpaperLight, P.wallpaperSink, P.wallpaperCircle, P.clockAbove ? @"trên" : @"dưới"];
 	[report appendFormat:@"Cài đặt: bật=%d kiểu=%ld thông báo=%d sáng=%.0f%% thời lượng=%ld pin yếu=%d dịch=%d/%.0fpx/%lds túi=%d nguồn thấp=%d nghỉ đêm=%d/%ld-%ld giờ\n\n",
 		P.enabled, (long)P.style, P.notifications, P.brightness, (long)P.duration, P.lowBatteryOff, P.pixelShift, P.shiftRange, (long)P.shiftInterval, P.pocketMode,
 		P.saver, P.nightOff, (long)P.nightFrom, (long)P.nightTo];
@@ -2890,7 +3078,7 @@ free(_methods);
 _searchedClass = class_getSuperclass(_searchedClass);
 }
 }
-@class BLSHBacklightOSInterfaceProvider; @class CSComplicationContainerViewController; @class MTMaterialView; @class SpringBoard; @class SBBacklightPlatformProvider; @class SBDefaultProximityBacklightPolicy; @class MRUNowPlayingViewController; @class SBBacklightController; @class CSActivityItemViewController; 
+@class CSActivityItemViewController; @class SBDefaultProximityBacklightPolicy; @class SpringBoard; @class MTMaterialView; @class MRUNowPlayingViewController; @class BLSHBacklightOSInterfaceProvider; @class CSComplicationContainerViewController; @class SBBacklightController; @class SBBacklightPlatformProvider; 
 
 
 
@@ -3080,7 +3268,7 @@ static void _logos_method$ProximityGuard$SBDefaultProximityBacklightPolicy$proxi
 
 
 
-static __attribute__((constructor)) void _logosLocalCtor_73ce6462(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
+static __attribute__((constructor)) void _logosLocalCtor_d2fef630(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
 	@autoreleasepool {
 		NSOperatingSystemVersion iOS15 = {15, 0, 0};
 		if (![[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:iOS15]) return;
