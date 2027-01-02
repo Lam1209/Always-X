@@ -1,0 +1,10 @@
+{
+    circleClock = 1;
+    notifications = 0;
+    pixelShift = 1;
+    shiftInterval = 60;
+    style = 0;
+    wallpaperBlur = 0;
+    wallpaperCircle = 0;
+    wallpaperLevel = 30;
+}

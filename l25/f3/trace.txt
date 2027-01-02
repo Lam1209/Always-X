@@ -1,0 +1,50 @@
+    0.032   SpringBoard khởi động, iOS Version 16.4 (Build 20E247) ip16, giờ 2027-01-02 16:25:51 +0000
+    2.751         TẤM NỀN NGẮT
+   18.281         TẤM NỀN nối
+   46.861 * ################ kịch bản tron
+   48.864   @@@@ mở khóa
+   48.867 * đã mở khóa sau 0.00 giây
+   51.876   @@@@ NÚT NGUỒN
+   51.909   nguồn: giữ máy thức
+   51.921 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   51.928         TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=2304772194)
+   51.930 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   51.941 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   51.951 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   51.960 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   51.971 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   51.990 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.022 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.071 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.125 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.232 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.354 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.365 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.374 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.384 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.395 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.404 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.424 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.455 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.508 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.554 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   52.659 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   54.278         TẤM NỀN nối
+   54.278         TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.200 x0=1 x1=1 x2=206159675411)
+   54.295 * màn hình tắt sau 2.34 giây
+   54.636         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.450 x0=1 x1=1 x2=259)
+   54.651   IOKit: tìm IOPMPowerSource
+   54.653   IOKit: đọc AppleRawCurrentCapacity -> 2000
+   55.859         TẤM NỀN nối
+   56.321   nguồn: thả
+   56.703         TẤM NỀN nối
+   56.703         TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.200 x0=1 x1=1 x2=206159675411)
+   56.821         TẤM NỀN nối
+   57.519         TẤM NỀN nối
+   59.701 * IOKit: tìm IOPMPowerSource
+   59.701 * IOKit: đọc AppleRawCurrentCapacity -> 2000
+   62.304   @@@@ mở khóa
+   62.676 * đã mở khóa sau 0.03 giây
+   66.854 * hình nền thật tải xong sau 20 giây: 1
+    0.042   SpringBoard khởi động, iOS Version 16.4 (Build 20E247) ip16, giờ 2027-01-02 16:27:04 +0000
+    0.042   !!!! SpringBoard đã khởi động lại giữa chừng

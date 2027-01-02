@@ -1,0 +1,23 @@
+Preferences đã nạp
+bảng UITableView kiểu 1, view UIView, đầu trang <AODPreviewHeader: 0x7f9636b34500; frame = (0 -88; 375 430); layer = <CALayer: 0x600002fda500>>
+  thanh trượt PSSegmentableSlider 0...100 = 25 liên tục 1 rộng 347 con (
+    "<_UISlideriOSVisualElement: 0x7f9635f171c0; frame = (0 0; 347 31); opaque = NO; autoresize = W+H; layer = <CALayer: 0x600002f2dd80>>"
+)
+01 khoa: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -88}, {375, 430}}
+02 tron-dang-thu-1: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -88}, {375, 430}}
+03 tron-dang-thu-2: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -88}, {375, 430}}
+04 tron-duoi: Đang hiện AOD | Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới. | đầu trang {{0, -88}, {375, 430}}
+05 tron-dang-bung-1: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -88}, {375, 430}}
+06 tron-dang-bung-2: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -88}, {375, 430}}
+07 sang-lai: Màn hình khóa | Bấm nút nguồn để xem AOD với cài đặt hiện tại. | đầu trang {{0, -88}, {375, 430}}
+08 tron-tren: Đang hiện AOD | Đồng hồ trượt lên trên hình tròn. | đầu trang {{0, -88}, {375, 430}}
+09 tron-tren-bao: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -88}, {375, 430}}
+10 tron-duoi-bao: Đang hiện AOD | Đồng hồ trượt xuống dưới hình tròn. | đầu trang {{0, -88}, {375, 430}}
+11 mo-tam-nghi: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, -88}, {375, 430}}
+12 cuon-muc-tron: Đang hiện AOD | Đang thu vào hình tròn nên mục này tạm nghỉ. | đầu trang {{0, 332}, {375, 320}}
+13 tron-mo-80: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, 332}, {375, 320}}
+14 het-tron-con-mo: Đang hiện AOD | Hình nền mờ ở lại, sáng 35%. | đầu trang {{0, 332}, {375, 320}}
+15 khong-tron: Đang hiện AOD | Bật “Thu hình nền vào hình tròn” thì mục này mới có tác dụng. | đầu trang {{0, 332}, {375, 320}}
+16 toi-gian-tron: Đang hiện AOD | Mục này chỉ dùng cho kiểu Giống Apple. | đầu trang {{0, 332}, {375, 320}}
+17 nen-toi-tron: Đang hiện AOD | Hình nền thu trong hình tròn, sáng 35%. | đầu trang {{0, -88}, {375, 430}}
+xong

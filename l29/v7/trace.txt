@@ -1,0 +1,219 @@
+    0.089   SpringBoard khởi động, iOS Version 16.4 (Build 20E247) ip16, giờ 2027-01-02 16:54:01 +0000
+    4.186         TẤM NỀN NGẮT
+   24.973         TẤM NỀN nối
+   53.021 * ################ kịch bản vach
+   55.025   @@@@ mở khóa
+   55.028 * đã mở khóa sau 0.00 giây
+   58.032   @@@@ NÚT NGUỒN
+   58.060   nguồn: giữ máy thức
+   58.086         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.400 x0=1 x1=1 x2=1409286208)
+   58.810         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   58.811         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   58.812         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   59.171         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   60.384         TẤM NỀN nối
+   60.384         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.200 x0=1 x1=1 x2=206159675411)
+   60.386         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   60.388         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   60.398 * màn hình tắt sau 2.29 giây
+   60.706         TẤM NỀN hệ số 0.120 im lặng (d=0.000/0.300 x0=1 x1=1 x2=259)
+   60.707   IOKit: tìm IOPMPowerSource
+   60.707   IOKit: đọc AppleRawCurrentCapacity -> 2000
+   61.937         TẤM NỀN nối
+   62.422   nguồn: thả
+   62.732         TẤM NỀN nối
+   63.686         TẤM NỀN nối
+   64.522 * IOKit: tìm IOPMPowerSource
+   64.522 * IOKit: đọc AppleRawCurrentCapacity -> 2000
+   67.775   @@@@ mở khóa
+   68.193 * đã mở khóa sau 0.18 giây
+   72.356 * hình nền thật tải xong sau 19 giây: 1
+   72.400 * cài đặt: {     brightness = 40;     circleClock = 0;     duration = 0;     enabled = 1;     lowBatteryOff = 1;     nightOff = 0;     notifications = 0;     pixelShift = 1;     pocketMode = 1;     saver = 0;     shiftInterval = 60;     wallpaperCircle = 1;     wallpaperLight = 70; }
+   73.709   @@@@ NÚT NGUỒN
+   73.725   nguồn: giữ máy thức
+   73.746         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=3911239753)
+   74.395         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=0)
+   74.396         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   74.397         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   74.401         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   74.402         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   74.402         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   75.422         TẤM NỀN nối
+   75.422         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.200 x0=1 x1=1 x2=206159675411)
+   75.786         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.300 x0=1 x1=1 x2=259)
+   75.788   IOKit: tìm IOPMPowerSource
+   75.788   IOKit: đọc AppleRawCurrentCapacity -> 2000
+   75.795 * AOD hiện sau 2.04 giây
+   76.989         TẤM NỀN nối
+   79.966   --- chụp vach-widget0 (161 ms)
+   79.969   VẠCH widget=0
+SBCoverSheetWindow (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+ SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+  SBCoverSheetPanelBackgroundContainerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+   * SBFTouchPassThroughView (0,812 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0.2
+   SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+    SBCoverSheetParallaxContainerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+  SBCoverSheetPositionView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+   SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+    CSCoverSheetView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+     SBUIBackgroundView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      * UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0 trộn sourceOver
+      * UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0 trộn darkenSourceOver
+      UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+     SBFStatusBarLegibilityView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      * SBStatusBarLegibilityGradientView (0,0 375x100) mờ 1.00 bóng 0.00/3.0 trộn darkenSourceOver
+     SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      UIVisualEffectView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       * _UIVisualEffectBackdropView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc colorBrightness
+      UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       SBFLockScreenDateView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        CSProminentDisplayView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+         UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          * BSUIVibrancyShadowView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc vibrantColor
+         BSUIVibrancyEffectView (24,82 327x212) mờ 1.00 bóng 0.00/3.0
+          * BSUIVibrancyBackdropView (24,82 327x212) mờ 1.00 bóng 0.00/3.0 lọc color,blur
+          * BSUIVibrancyAnimatingPortalView (24,82 327x212) mờ 1.00 bóng 0.00/3.0 lọc colorToAlphaMask,vibrantColor
+      SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       PBUIPosterFloatingLayerReplica (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        _UIPortalView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      CSScrollView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       CSMainPageView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        CSCoverSheetViewBase (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+         NCMaterialDisplayingCaptureOnlyViewControllerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          * MTMaterialView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc luminanceCurveMap,colorSaturate,gaussianBlur
+         UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          NCNotificationListView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x152) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,692 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           UIStackView (0,224 375x0) mờ 1.00 bóng 0.00/3.0
+      CSFixedFooterView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       CSStatusTextView (35,785 305x0) mờ 1.00 bóng 0.00/3.0
+     * CSQuickActionsView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc coverSheetBlurContents
+      CSQuickActionsButton (261,694 86x86) mờ 1.00 bóng 0.00/3.0
+       UIView (279,712 50x50) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+        UIVisualEffectView (279,712 50x50) mờ 1.00 bóng 0.00/3.0
+         * _UIVisualEffectBackdropView (279,712 50x50) mờ 1.00 bóng 0.00/3.0 lọc gaussianBlur,luminanceMap,colorSaturate,colorBrightness
+         * _UIVisualEffectSubview (279,712 50x50) mờ 0.12 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 1 trộn darkenSourceOver
+         _UIVisualEffectContentView (279,712 50x50) mờ 1.00 bóng 0.00/3.0
+        * UIImageView (289,722 30x30) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+     SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      CSTeachableMomentsContainerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       UIView (128,751 120x17) mờ 1.00 bóng 0.00/3.0
+       UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        * CSPropertyAnimatingTouchPassThroughView (302,36 46x2) mờ 0.50 bóng 0.00/3.0 trộn plusL lọc coverSheetBlurContents
+         * UIView (302,36 46x2) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 1 0.5
+        UIView (302,64 46x2) mờ 1.00 bóng 0.00/3.0
+       CSCoverSheetViewBase (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+         UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          CSHomeAffordanceView (121,799 134x5) mờ 1.00 bóng 0.00/3.0
+           * MTStaticColorPillView (121,799 134x5) mờ 1.00 bóng 0.00/3.0
+      * CSPropertyAnimatingTouchPassThroughView (0,0 375x126) mờ 1.00 bóng 0.00/3.0 lọc coverSheetBlurContents
+       CSCoverSheetViewBase (0,0 375x126) mờ 1.00 bóng 0.00/3.0
+     * CSPropertyAnimatingTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc coverSheetBlurContents
+   79.981   nguồn: thả
+   80.181         TẤM NỀN nối
+   81.213         TẤM NỀN nối
+   82.041 * IOKit: tìm IOPMPowerSource
+   82.041 * IOKit: đọc AppleRawCurrentCapacity -> 2000
+   85.079   @@@@ mở khóa
+   85.421 * đã mở khóa sau 0.10 giây
+   88.552 * cài đặt: {     brightness = 40;     circleClock = 0;     duration = 0;     enabled = 1;     lowBatteryOff = 1;     nightOff = 0;     notifications = 0;     pixelShift = 1;     pocketMode = 1;     saver = 0;     shiftInterval = 60;     wallpaperCircle = 1;     wallpaperLight = 70; }
+   89.859   @@@@ NÚT NGUỒN
+   89.871   nguồn: giữ máy thức
+   89.882         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=4259342464)
+   90.652         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   90.653         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   90.654         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   90.655         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   90.656         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   90.658         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   91.350         TẤM NỀN nối
+   91.350         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.200 x0=1 x1=1 x2=206159675411)
+   91.385         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.300 x0=1 x1=1 x2=259)
+   91.388   IOKit: tìm IOPMPowerSource
+   91.388   IOKit: đọc AppleRawCurrentCapacity -> 2000
+   91.424 * AOD hiện sau 1.53 giây
+   92.591         TẤM NỀN nối
+   95.546   --- chụp vach-widget1 (115 ms)
+   95.550   VẠCH widget=1
+SBCoverSheetWindow (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+ SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+  SBCoverSheetPanelBackgroundContainerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+   * SBFTouchPassThroughView (0,812 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0.2
+   SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+    SBCoverSheetParallaxContainerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+  SBCoverSheetPositionView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+   SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+    CSCoverSheetView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+     SBUIBackgroundView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      * UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0 trộn sourceOver
+      * UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0 trộn darkenSourceOver
+      UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+     SBFStatusBarLegibilityView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      * SBStatusBarLegibilityGradientView (0,0 375x100) mờ 1.00 bóng 0.00/3.0 trộn darkenSourceOver
+     SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      UIVisualEffectView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       * _UIVisualEffectBackdropView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc colorBrightness
+      UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       SBFLockScreenDateView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        CSProminentDisplayView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+         UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          * BSUIVibrancyShadowView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc vibrantColor
+         BSUIVibrancyEffectView (24,82 327x212) mờ 1.00 bóng 0.00/3.0
+          * BSUIVibrancyBackdropView (24,82 327x212) mờ 1.00 bóng 0.00/3.0 lọc color,blur
+          * BSUIVibrancyAnimatingPortalView (24,82 327x212) mờ 1.00 bóng 0.00/3.0 lọc colorToAlphaMask,vibrantColor
+      SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       PBUIPosterFloatingLayerReplica (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        _UIPortalView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      CSScrollView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       CSMainPageView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        CSCoverSheetViewBase (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+         NCMaterialDisplayingCaptureOnlyViewControllerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          * MTMaterialView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc luminanceCurveMap,colorSaturate,gaussianBlur
+         UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          NCNotificationListView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x152) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,692 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           NCNotificationListView (10,701 355x0) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+           UIStackView (0,224 375x0) mờ 1.00 bóng 0.00/3.0
+      CSFixedFooterView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       CSStatusTextView (35,785 305x0) mờ 1.00 bóng 0.00/3.0
+     * CSQuickActionsView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc coverSheetBlurContents
+      CSQuickActionsButton (261,694 86x86) mờ 1.00 bóng 0.00/3.0
+       UIView (279,712 50x50) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+        UIVisualEffectView (279,712 50x50) mờ 1.00 bóng 0.00/3.0
+         * _UIVisualEffectBackdropView (279,712 50x50) mờ 1.00 bóng 0.00/3.0 lọc gaussianBlur,luminanceMap,colorSaturate,colorBrightness
+         * _UIVisualEffectSubview (279,712 50x50) mờ 0.12 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 1 trộn darkenSourceOver
+         _UIVisualEffectContentView (279,712 50x50) mờ 1.00 bóng 0.00/3.0
+        * UIImageView (289,722 30x30) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+     SBFTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+      CSTeachableMomentsContainerView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+       UIView (128,751 120x17) mờ 1.00 bóng 0.00/3.0
+       UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        * CSPropertyAnimatingTouchPassThroughView (302,36 46x2) mờ 0.50 bóng 0.00/3.0 trộn plusL lọc coverSheetBlurContents
+         * UIView (302,36 46x2) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 1 0.5
+        UIView (302,64 46x2) mờ 1.00 bóng 0.00/3.0
+       CSCoverSheetViewBase (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+        UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+         UIView (0,0 375x812) mờ 1.00 bóng 0.00/3.0
+          CSHomeAffordanceView (121,799 134x5) mờ 1.00 bóng 0.00/3.0
+           * MTStaticColorPillView (121,799 134x5) mờ 1.00 bóng 0.00/3.0
+      * CSPropertyAnimatingTouchPassThroughView (0,0 375x126) mờ 1.00 bóng 0.00/3.0 lọc coverSheetBlurContents
+       CSCoverSheetViewBase (0,0 375x126) mờ 1.00 bóng 0.00/3.0
+     * CSPropertyAnimatingTouchPassThroughView (0,0 375x812) mờ 1.00 bóng 0.00/3.0 lọc coverSheetBlurContents
+   95.567   nguồn: thả
+   95.810         TẤM NỀN nối
+   96.569         TẤM NỀN nối
+   97.570 * IOKit: tìm IOPMPowerSource
+   97.570 * IOKit: đọc AppleRawCurrentCapacity -> 2000
+  100.711   @@@@ mở khóa
+  101.161 * đã mở khóa sau 0.13 giây
+  104.163 * ################ hết

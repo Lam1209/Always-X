@@ -1,0 +1,31 @@
+đã biên dịch gốc
+đã biên dịch tweak
+đã biên dịch Tweak251Sim
+đã biên dịch Tweak280Sim
+đã biên dịch app nhạc
+=== f4 (tron AODX_GIALAP=tui,giatoc,pin QUAYPHIM=1 CHIPHIM=1)
+Sat Jan  2 16:30:49 UTC 2027
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  1269674 Jan  2 16:33 /tmp/aodx-f4/video.mp4
+nhờ: mv $dir/video.mp4 $dir/duoi.mp4
+nhờ: quay
+Recording started
+nhờ: ngungquay
+-rw-r--r--@ 1 runner  wheel  1673219 Jan  2 16:34 /tmp/aodx-f4/video.mp4
+nhờ: mv $dir/video.mp4 $dir/tren.mp4
+xong f4 sau 213 giây
+Sat Jan  2 16:34:36 UTC 2027
+đã gửi lên ket-qua-kinh-ip16 16:34:40
+=== t4 (tron AODX_GIALAP=tui,giatoc,pin)
+Sat Jan  2 16:34:41 UTC 2027
+nhờ: push
+Notification sent to 'com.apple.MobileSMS'
+xong t4 sau 388 giây
+báo lỗi: Preferences-2027-01-02-163922.ips
+báo lỗi: SpringBoard-2027-01-02-163441.ips
+báo lỗi: SpringBoard-2027-01-02-163440.ips
+Sat Jan  2 16:41:26 UTC 2027
+đã gửi lên ket-qua-kinh-ip16 16:41:30
+có danh sách mới

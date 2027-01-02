@@ -1,0 +1,50 @@
+Always On Screen Tweak280Sim v260d khác - x86_64 - iOS 16.4 - trạng thái 0
+API: blank=1 unblank=1 hệ số=1/1 đọc=1 sáng=1 trạng thái=1 túi=1 tiệm cận=1 AOD gốc=0 nguồn thấp=0
+Hình nền: làm mờ=0 mức mờ=25 sáng=70% chìm=0 hình tròn=1 đồng hồ ở dưới
+Cài đặt: bật=1 kiểu=1 thông báo=0 sáng=40% thời lượng=0 pin yếu=1 dịch=1/12px/60s túi=1 nguồn thấp=0 nghỉ đêm=0/23-6 giờ
+
+17:02:06.829  khởi động: backlight=1 quan sát=1 tấm nền=1 hook=1/1/1 widget=1 nhạc=3/3
+17:02:07.826  iOS: màn hình -> 1 (nguồn 15)
+17:02:34.806  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:02:35.662  iOS ngắt tấm nền: giữ lại
+17:02:37.156  iOS: màn hình -> 4 (nguồn 3)
+17:02:37.232  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:02:37.232  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:02:38.448  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:02:39.191  trả lại màn hình khóa gốc
+17:02:40.271  nâng sáng thay iOS
+17:02:40.508  iOS: màn hình -> 1 (nguồn 3)
+17:02:41.230  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.7 giây CPU và thức 4 lần
+17:02:50.459  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:02:51.104  iOS ngắt tấm nền: giữ lại
+17:02:51.811  iOS: màn hình -> 4 (nguồn 3)
+17:02:51.854  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:02:51.854  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:02:53.078  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:02:56.112  trả lại màn hình khóa gốc
+17:02:57.387  iOS: màn hình -> 1 (nguồn 3)
+17:02:58.163  phiên AOD: 4 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.5 giây CPU và thức 18 lần
+17:03:06.036  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:03:06.639  iOS ngắt tấm nền: giữ lại
+17:03:07.256  iOS: màn hình -> 4 (nguồn 3)
+17:03:07.291  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:03:07.291  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:03:08.494  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:03:11.523  trả lại màn hình khóa gốc
+17:03:12.610  iOS: màn hình -> 1 (nguồn 3)
+17:03:13.523  phiên AOD: 4 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.7 giây CPU và thức 254 lần
+
+Màn hình khóa lúc hiện AOD gần nhất:
+cửa sổ SBHomeScreenWindow mức -2 mờ 1.00
+cửa sổ _UISystemGestureWindow mức 0 mờ 1.00
+cửa sổ SBRootSceneWindow mức 0 mờ 1.00
+cửa sổ UITextEffectsWindow mức 10 mờ 1.00
+cửa sổ UITextEffectsWindow mức 10 mờ 1.00
+cửa sổ UITextEffectsWindow mức 10 mờ 1.00
+cửa sổ _SBWallpaperSecureWindow mức 1035 mờ 1.00
+cửa sổ SBCoverSheetWindow mức 1050 mờ 1.00
+cửa sổ UIStatusBarWindow mức 1070 mờ 1.00
+cửa sổ SSScreenshotsWindow mức 1115 mờ 1.00
+cửa sổ SBRecordingIndicatorWindow mức 1125 mờ 1.00
+cửa sổ AODWindow mức 99999 mờ 1.00
+trình phát nhạc không có onScreen=-1 dimmed=-1

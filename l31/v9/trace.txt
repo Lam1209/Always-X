@@ -1,0 +1,145 @@
+    0.042   SpringBoard khởi động, iOS Version 16.4 (Build 20E247) ip16, giờ 2027-01-02 17:15:08 +0000
+    6.379         TẤM NỀN NGẮT
+   20.327         TẤM NỀN nối
+   48.869 * ################ kịch bản vach
+   50.870   @@@@ mở khóa
+   50.872 * đã mở khóa sau 0.00 giây
+   53.879   @@@@ NÚT NGUỒN
+   53.905   nguồn: giữ máy thức
+   53.932         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=2340423736)
+   54.706         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   54.707         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   54.708         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   55.006         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   56.453         TẤM NỀN nối
+   56.454         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.200 x0=1 x1=1 x2=206159675411)
+   56.469         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   56.525 * màn hình tắt sau 2.57 giây
+   56.591         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.300 x0=1 x1=1 x2=259)
+   56.591   IOKit: tìm IOPMPowerSource
+   56.591   IOKit: đọc AppleRawCurrentCapacity -> 2000
+   56.592         TẤM NỀN hệ số 0.400 im lặng (d=0.000/0.400 x0=1 x1=1 x2=8447)
+   57.805         TẤM NỀN nối
+   58.557   nguồn: thả
+   58.786         TẤM NỀN nối
+   59.591         TẤM NỀN nối
+   60.608 * IOKit: tìm IOPMPowerSource
+   60.608 * IOKit: đọc AppleRawCurrentCapacity -> 2000
+   63.915   @@@@ mở khóa
+   64.267 * đã mở khóa sau 0.10 giây
+   68.628 * hình nền thật tải xong sau 20 giây: 1
+   68.643 * cài đặt: {     brightness = 40;     circleClock = 0;     duration = 0;     enabled = 1;     lowBatteryOff = 1;     nightOff = 0;     notifications = 0;     pixelShift = 1;     pocketMode = 1;     saver = 0;     shiftInterval = 60;     style = 0;     wallpaperCircle = 1;     wallpaperLight = 70; }
+   69.957   @@@@ NÚT NGUỒN
+   69.965   nguồn: giữ máy thức
+   70.048 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.055         TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=3252746323)
+   70.058 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.064 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.069 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.075 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.079 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.085 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.090 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.095 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.098 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.106 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.115 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.120 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.137 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.148 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.168 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.204 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.216 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.248 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.265 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.349 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.371 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   70.725         TẤM NỀN hệ số 0.700 im lặng (d=0.000/0.450 x0=1 x1=1 x2=259)
+   70.727   IOKit: tìm IOPMPowerSource
+   70.727   IOKit: đọc AppleRawCurrentCapacity -> 2000
+   70.727 * AOD hiện sau 0.67 giây
+   71.016         TẤM NỀN nối
+   71.016         TẤM NỀN hệ số 0.700 im lặng (d=0.000/0.450 x0=1 x1=1 x2=206159675411)
+   71.956         TẤM NỀN nối
+   72.272         TẤM NỀN nối
+   74.890   --- chụp vach-widget0 (160 ms)
+   74.891   VẠCH widget=0
+SBCoverSheetWindow (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+ SBFTouchPassThroughView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+  SBCoverSheetPositionView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+   SBFTouchPassThroughView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+    CSCoverSheetView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+     SBFTouchPassThroughView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+      UIView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+       SBFLockScreenDateView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+        CSProminentDisplayView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+         UIView (-4,0 375x812) mờ 1.00 bóng 0.00/3.0
+         BSUIVibrancyEffectView (20,82 327x212) mờ 1.00 bóng 0.00/3.0
+          * BSUIVibrancyBackdropView (20,82 327x212) mờ 1.00 bóng 0.00/3.0 lọc color,blur
+          * BSUIVibrancyAnimatingPortalView (20,82 327x212) mờ 1.00 bóng 0.00/3.0 lọc colorToAlphaMask,vibrantColor
+   75.127   nguồn: thả
+   75.530         TẤM NỀN nối
+   75.530         TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.200 x0=1 x1=1 x2=206159675411)
+   75.531         TẤM NỀN nối
+   76.134         TẤM NỀN nối
+   77.124 * IOKit: tìm IOPMPowerSource
+   77.124 * IOKit: đọc AppleRawCurrentCapacity -> 2000
+   80.345   @@@@ mở khóa
+   81.673 * đã mở khóa sau 0.22 giây
+   84.676 * cài đặt: {     brightness = 40;     circleClock = 0;     duration = 0;     enabled = 1;     lowBatteryOff = 1;     nightOff = 0;     notifications = 0;     pixelShift = 1;     pocketMode = 1;     saver = 0;     shiftInterval = 60;     style = 0;     wallpaperCircle = 1;     wallpaperLight = 70; }
+   85.986   @@@@ NÚT NGUỒN
+   85.994   nguồn: giữ máy thức
+   86.069 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.075         TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=4068476967)
+   86.079 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.086 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.090 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.096 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.099 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.106 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.111 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.117 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.122 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.127 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.136 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.140 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.155 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.171 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.187 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.220 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.239 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.271 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.295 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.370 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.398 *       TẤM NỀN hệ số 1.000 im lặng (d=0.000/0.030 x0=1 x1=1 x2=8447)
+   86.769         TẤM NỀN hệ số 0.700 im lặng (d=0.000/0.450 x0=1 x1=1 x2=259)
+   86.771   IOKit: tìm IOPMPowerSource
+   86.771   IOKit: đọc AppleRawCurrentCapacity -> 2000
+   86.771 * AOD hiện sau 0.69 giây
+   87.059         TẤM NỀN nối
+   87.059         TẤM NỀN hệ số 0.700 im lặng (d=0.000/0.450 x0=1 x1=1 x2=206159675411)
+   87.972         TẤM NỀN nối
+   88.261         TẤM NỀN nối
+   90.851   --- chụp vach-widget1 (70 ms)
+   90.852   VẠCH widget=1
+SBCoverSheetWindow (0,0 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+ SBFTouchPassThroughView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0 nền UIExtendedGrayColorSpace 0 0
+  SBCoverSheetPositionView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+   SBFTouchPassThroughView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+    CSCoverSheetView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+     SBFTouchPassThroughView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+      UIView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+       SBFLockScreenDateView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+        CSProminentDisplayView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+         UIView (2,-3 375x812) mờ 1.00 bóng 0.00/3.0
+         BSUIVibrancyEffectView (26,79 327x212) mờ 1.00 bóng 0.00/3.0
+          * BSUIVibrancyBackdropView (26,79 327x212) mờ 1.00 bóng 0.00/3.0 lọc color,blur
+          * BSUIVibrancyAnimatingPortalView (26,79 327x212) mờ 1.00 bóng 0.00/3.0 lọc colorToAlphaMask,vibrantColor
+   90.870   nguồn: thả
+   91.045         TẤM NỀN nối
+   91.872         TẤM NỀN nối
+   92.863 * IOKit: tìm IOPMPowerSource
+   92.864 * IOKit: đọc AppleRawCurrentCapacity -> 2000
+   95.965   @@@@ mở khóa
+   96.516 * đã mở khóa sau 0.29 giây
+   99.524 * ################ hết

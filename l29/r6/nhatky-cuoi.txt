@@ -1,0 +1,169 @@
+Always On Screen Tweak280Sim v260d khác - x86_64 - iOS 16.4 - trạng thái 0
+API: blank=1 unblank=1 hệ số=1/1 đọc=1 sáng=1 trạng thái=1 túi=1 tiệm cận=1 AOD gốc=0 nguồn thấp=0
+Hình nền: làm mờ=0 mức mờ=25 sáng=70% chìm=0 hình tròn=1 đồng hồ ở dưới
+Cài đặt: bật=1 kiểu=1 thông báo=1 sáng=40% thời lượng=0 pin yếu=1 dịch=1/12px/60s túi=1 nguồn thấp=0 nghỉ đêm=0/23-6 giờ
+
+16:59:32.954  iOS ngắt tấm nền: giữ lại
+16:59:33.664  iOS: màn hình -> 4 (nguồn 3)
+16:59:33.697  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:59:33.697  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:59:35.006  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:35.499  trả lại màn hình khóa gốc
+16:59:35.958  iOS: màn hình -> 1 (nguồn 3)
+16:59:37.278  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:59:37.471  iOS ngắt tấm nền: giữ lại
+16:59:38.064  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:59:38.066  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:59:38.121  iOS: màn hình -> 4 (nguồn 3)
+16:59:38.417  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.5 giây CPU và thức 11 lần
+16:59:39.312  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:39.361  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:40.114  trả lại màn hình khóa gốc
+16:59:40.867  nâng sáng thay iOS
+16:59:41.210  iOS: màn hình -> 1 (nguồn 3)
+16:59:42.000  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:59:42.120  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 14 lần
+16:59:42.188  iOS ngắt tấm nền: giữ lại
+16:59:42.579  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:59:42.579  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:59:42.921  iOS: màn hình -> 4 (nguồn 3)
+16:59:43.799  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:44.149  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:44.198  trả lại màn hình khóa gốc
+16:59:45.417  iOS: màn hình -> 1 (nguồn 3)
+16:59:45.917  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:59:46.479  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 2 lần
+16:59:46.686  iOS ngắt tấm nền: giữ lại
+16:59:46.700  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:59:46.700  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:59:46.952  iOS: màn hình -> 4 (nguồn 3)
+16:59:47.933  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:48.199  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:48.386  trả lại màn hình khóa gốc
+16:59:48.852  iOS: màn hình -> 1 (nguồn 3)
+16:59:50.148  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:59:50.336  iOS ngắt tấm nền: giữ lại
+16:59:50.417  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.5 giây CPU và thức 21 lần
+16:59:50.601  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:59:50.604  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:59:50.892  iOS: màn hình -> 4 (nguồn 3)
+16:59:51.807  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:52.095  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:52.260  trả lại màn hình khóa gốc
+16:59:53.460  iOS: màn hình -> 1 (nguồn 3)
+16:59:54.093  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:59:54.289  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 14 lần
+16:59:54.890  iOS ngắt tấm nền: giữ lại
+16:59:54.935  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:59:54.935  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:59:55.116  iOS: màn hình -> 4 (nguồn 3)
+16:59:56.155  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:56.332  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+16:59:56.622  trả lại màn hình khóa gốc
+16:59:57.749  iOS: màn hình -> 1 (nguồn 3)
+16:59:58.358  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+16:59:58.549  iOS ngắt tấm nền: giữ lại
+16:59:58.684  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 17 lần
+16:59:59.085  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+16:59:59.087  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+16:59:59.599  iOS: màn hình -> 4 (nguồn 3)
+17:00:00.334  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:00.862  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:01.143  trả lại màn hình khóa gốc
+17:00:02.201  iOS: màn hình -> 1 (nguồn 3)
+17:00:02.878  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:03.272  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.5 giây CPU và thức 15 lần
+17:00:03.498  iOS ngắt tấm nền: giữ lại
+17:00:03.549  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:03.550  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:03.868  iOS: màn hình -> 4 (nguồn 3)
+17:00:04.762  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:05.083  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:05.355  trả lại màn hình khóa gốc
+17:00:06.645  iOS: màn hình -> 1 (nguồn 3)
+17:00:07.117  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:07.306  iOS ngắt tấm nền: giữ lại
+17:00:07.369  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 13 lần
+17:00:07.779  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:07.779  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:08.263  iOS: màn hình -> 4 (nguồn 3)
+17:00:08.982  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:09.515  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:09.800  trả lại màn hình khóa gốc
+17:00:11.072  iOS: màn hình -> 1 (nguồn 3)
+17:00:11.576  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:11.764  iOS ngắt tấm nền: giữ lại
+17:00:12.155  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:12.156  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:12.213  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 17 lần
+17:00:12.659  iOS: màn hình -> 4 (nguồn 3)
+17:00:13.383  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:13.884  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:14.290  trả lại màn hình khóa gốc
+17:00:15.469  iOS: màn hình -> 1 (nguồn 3)
+17:00:16.064  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:16.250  iOS ngắt tấm nền: giữ lại
+17:00:16.309  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.3 giây CPU và thức 14 lần
+17:00:17.078  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:17.078  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:17.234  iOS: màn hình -> 4 (nguồn 3)
+17:00:18.304  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:18.490  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:18.878  trả lại màn hình khóa gốc
+17:00:19.795  iOS: màn hình -> 1 (nguồn 3)
+17:00:20.638  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:21.066  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.3 giây CPU và thức 18 lần
+17:00:21.377  iOS ngắt tấm nền: giữ lại
+17:00:21.395  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:21.396  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:21.736  iOS: màn hình -> 4 (nguồn 3)
+17:00:22.649  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:22.992  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:23.226  trả lại màn hình khóa gốc
+17:00:24.304  iOS: màn hình -> 1 (nguồn 3)
+17:00:24.963  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:25.162  iOS ngắt tấm nền: giữ lại
+17:00:25.233  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.5 giây CPU và thức 14 lần
+17:00:25.536  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:25.536  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:26.047  iOS: màn hình -> 4 (nguồn 3)
+17:00:26.789  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:27.304  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:27.646  trả lại màn hình khóa gốc
+17:00:28.990  iOS: màn hình -> 1 (nguồn 3)
+17:00:29.406  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:29.597  iOS ngắt tấm nền: giữ lại
+17:00:29.717  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 16 lần
+17:00:30.003  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:30.003  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:30.506  iOS: màn hình -> 4 (nguồn 3)
+17:00:31.246  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:31.745  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:31.989  trả lại màn hình khóa gốc
+17:00:33.064  iOS: màn hình -> 1 (nguồn 3)
+17:00:33.786  iOS đổi chế độ tấm nền -> 0 trong 0.18s: giữ mức AOD
+17:00:33.976  iOS ngắt tấm nền: giữ lại
+17:00:34.032  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 15 lần
+17:00:34.438  Pocket Mode: iOS=1 tiệm cận=0 gia tốc=0
+17:00:34.438  hiện AOD: đồng hồ tối giản, liền mạch, hệ số sáng 0.400, thời lượng 0s
+17:00:34.510  iOS: màn hình -> 4 (nguồn 3)
+17:00:35.649  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:35.718  tấm nền: hệ số thực tế 0.400 (mong muốn 0.400)
+17:00:36.482  trả lại màn hình khóa gốc
+17:00:37.317  iOS: màn hình -> 1 (nguồn 3)
+17:00:38.496  phiên AOD: 2 giây, pin 80% -> 80%, hao 0 mAh, SpringBoard dùng 0.4 giây CPU và thức 17 lần
+
+Màn hình khóa lúc hiện AOD gần nhất:
+cửa sổ SBHomeScreenWindow mức -2 mờ 1.00
+cửa sổ _UISystemGestureWindow mức 0 mờ 1.00
+cửa sổ SBRootSceneWindow mức 0 mờ 1.00
+cửa sổ UITextEffectsWindow mức 10 mờ 1.00
+cửa sổ UITextEffectsWindow mức 10 mờ 1.00
+cửa sổ UITextEffectsWindow mức 10 mờ 1.00
+cửa sổ _SBWallpaperSecureWindow mức 1035 mờ 1.00
+cửa sổ SBCoverSheetWindow mức 1050 mờ 1.00
+cửa sổ UIStatusBarWindow mức 1070 mờ 1.00
+cửa sổ SSScreenshotsWindow mức 1115 mờ 1.00
+cửa sổ SBRecordingIndicatorWindow mức 1125 mờ 1.00
+cửa sổ AODWindow mức 99999 mờ 1.00
+trình phát nhạc không có onScreen=-1 dimmed=-1
