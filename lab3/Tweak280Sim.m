@@ -1095,6 +1095,12 @@ static void AODCardsChanged(void) {
 	CALayer *layer = _coverWindow.layer;
 	if (_raised && ![layer animationForKey:kZoom]) AODHold(layer, kZoom, @"transform.scale", @1, @(kClockZoom), duration);
 	if (!_raised) return;
+	
+	
+	CGSize screen = _coverWindow.bounds.size;
+	for (CALayer *hidden in _hiddenLayers.allObjects) {
+		if (CGSizeEqualToSize(hidden.bounds.size, screen) && ![hidden animationForKey:kZoom]) AODHold(hidden, kZoom, @"transform.scale", @1, @(1.0 / kClockZoom), duration);
+	}
 	_steppedBack = YES;
 	[self makeRoomWithin:duration > 0.0 ? kCircleClose : 0.0];
 }
@@ -1346,6 +1352,7 @@ static void AODCardsChanged(void) {
 - (void)keepVisible:(CALayer *)layer {
 	if ([layer animationForKey:kHide]) {
 		[layer removeAnimationForKey:kHide];
+		if (layer != _coverWindow.layer) [layer removeAnimationForKey:kZoom];
 		[_hiddenLayers removeObject:layer];
 	}
 	if ([layer.animationKeys.lastObject isEqualToString:kShow]) return;
@@ -1397,6 +1404,7 @@ static void AODCardsChanged(void) {
 	
 	UIView *floating = gCircle.on ? AODFindView(_coverWindow, @"PBUIPosterFloatingLayerReplica", NO, 8) : nil;
 	for (CALayer *layer in _hiddenLayers.allObjects) {
+		[layer removeAnimationForKey:kZoom];
 		UIView *owner = [layer.delegate isKindOfClass:[UIView class]] ? (UIView *)layer.delegate : nil;
 		if (floating && owner && [floating isDescendantOfView:owner]) {
 			[_lateLayers addObject:layer];
@@ -1501,7 +1509,10 @@ static void AODCardsChanged(void) {
 	[_movedViews removeAllObjects];
 	[self removeCardsWithFade:0.0];
 	[self restoreClockColor];
-	for (CALayer *layer in _hiddenLayers.allObjects) [layer removeAnimationForKey:kHide];
+	for (CALayer *layer in _hiddenLayers.allObjects) {
+		[layer removeAnimationForKey:kHide];
+		[layer removeAnimationForKey:kZoom];
+	}
 	[_hiddenLayers removeAllObjects];
 	[self releaseShownLayers];
 	for (UIView *view in _unhiddenViews.allObjects) view.hidden = YES;
@@ -3096,7 +3107,7 @@ free(_methods);
 _searchedClass = class_getSuperclass(_searchedClass);
 }
 }
-@class MRUNowPlayingViewController; @class SBBacklightController; @class BLSHBacklightOSInterfaceProvider; @class CSActivityItemViewController; @class SBBacklightPlatformProvider; @class CSComplicationContainerViewController; @class SpringBoard; @class SBDefaultProximityBacklightPolicy; @class MTMaterialView; 
+@class SpringBoard; @class MTMaterialView; @class BLSHBacklightOSInterfaceProvider; @class CSComplicationContainerViewController; @class CSActivityItemViewController; @class SBDefaultProximityBacklightPolicy; @class SBBacklightPlatformProvider; @class SBBacklightController; @class MRUNowPlayingViewController; 
 
 
 
@@ -3286,7 +3297,7 @@ static void _logos_method$ProximityGuard$SBDefaultProximityBacklightPolicy$proxi
 
 
 
-static __attribute__((constructor)) void _logosLocalCtor_f5408a2c(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
+static __attribute__((constructor)) void _logosLocalCtor_f6297f54(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
 	@autoreleasepool {
 		NSOperatingSystemVersion iOS15 = {15, 0, 0};
 		if (![[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:iOS15]) return;
