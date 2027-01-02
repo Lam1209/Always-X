@@ -1788,6 +1788,7 @@ static CGFloat AODPaperShade(void) {
 	UIView *_disc;       
 	CAGradientLayer *_mask;
 	UIView *_shade;
+	BOOL _closed;        
 	BOOL _rising;
 }
 
@@ -1812,23 +1813,29 @@ static CGFloat AODPaperShade(void) {
 }
 
 
+
 + (instancetype)circlePaperWithFrame:(CGRect)frame {
 	CFTimeInterval start = CACurrentMediaTime();
-	CGFloat blur = AODPaperBlur(), scale = MIN(2.0, [UIScreen mainScreen].scale);
-	UIImage *image = AODWallpaperImage(YES, scale), *sharp = image ? AODPaperImage(image, 0.0, scale) : nil, *soft = sharp ? AODPaperImage(image, blur, 1.0) : nil;
-	if (!soft) return nil;
-	AODPaperView *paper = [[self alloc] initWithFrame:frame picture:sharp];
-	[paper makeCircleWithSoftPicture:soft];
-	AODLog(@"hình nền: thu vào hình tròn, mờ %.1f điểm, xong sau %.0f ms", blur, (CACurrentMediaTime() - start) * 1000.0);
+	UIImage *image = AODWallpaperImage(YES, MIN(2.0, [UIScreen mainScreen].scale));
+	if (!image) return nil;
+	AODPaperView *paper = [[self alloc] initWithFrame:frame picture:image];
+	[paper makeCircle];
+	CGFloat blur = AODPaperBlur();
+	__weak AODPaperView *weakPaper = paper;
+	dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INTERACTIVE, 0), ^{
+		UIImage *soft = AODPaperImage(image, blur, 1.0);
+		dispatch_async(dispatch_get_main_queue(), ^{ [weakPaper useSoftPicture:soft]; });
+	});
+	AODLog(@"hình nền: thu vào hình tròn, mờ %.1f điểm, chuẩn bị %.0f ms", blur, (CACurrentMediaTime() - start) * 1000.0);
 	return paper;
 }
 
-- (void)makeCircleWithSoftPicture:(UIImage *)soft {
+- (void)makeCircle {
 	_circle = _stays = YES;
 	_edge = nil;
+	_picture.frame = self.bounds;  
 	_disc = [[UIView alloc] initWithFrame:self.bounds];
-	_soft = [[UIImageView alloc] initWithImage:soft];
-	_soft.frame = _picture.frame;
+	_soft = [[UIImageView alloc] initWithFrame:CGRectInset(self.bounds, -kPaperMargin, -kPaperMargin)];
 	_soft.alpha = 0.0;
 	[_disc addSubview:_picture];
 	[_disc addSubview:_soft];
@@ -1839,10 +1846,20 @@ static CGFloat AODPaperShade(void) {
 	AODSetCircleMask(_mask, middle, AODCircleCovering(middle, self.bounds.size), 0.1, 0.0, nil);
 }
 
+- (void)useSoftPicture:(UIImage *)soft {
+	_soft.image = soft;
+	if (_closed && !_rising) [self softenWithin:0.3];
+}
+
+- (void)softenWithin:(CFTimeInterval)duration {
+	if (!_soft.image || _soft.alpha > 0.0) return;
+	[UIView animateWithDuration:duration delay:0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{ self->_soft.alpha = 1.0; } completion:nil];
+}
+
 - (void)closeCircleWithin:(CFTimeInterval)duration {
+	_closed = YES;
 	AODRunCircle(_mask, @[_picture, _soft], gCircle.shape, self.bounds.size, YES, 0.014, duration);
-	if (duration <= 0.0) _soft.alpha = 1.0;
-	else [UIView animateWithDuration:duration * 0.6 delay:0.0 options:UIViewAnimationOptionCurveEaseInOut animations:^{ self->_soft.alpha = 1.0; } completion:nil];
+	[self softenWithin:duration * 0.6];
 }
 
 - (void)openCircleWithin:(CFTimeInterval)duration {
@@ -1942,9 +1959,16 @@ static void AODPlanCircleNow(void) {
 	UIWindow *window = clock.window;
 	CGSize screen = [UIScreen mainScreen].bounds.size;
 	CGFloat top = MAX(20.0, window.safeAreaInsets.top);
-	CGRect cluster = window ? AODContentRect(clock, window) : CGRectNull;
+	CGRect cluster = window ? AODContentRect(clock, window) : CGRectNull, parts = CGRectNull;
+	UIView *display = AODClockDisplay().viewIfLoaded ?: clock;
+	for (UIView *part in @[AODPart(display, @selector(timeView), "_timeView", [UIView class]) ?: AODObjectIvar(display, "_timeLabel") ?: [NSNull null],
+		AODPart(display, @selector(subtitleView), "_subtitleView", [UIView class]) ?: AODObjectIvar(display, "_dateSubtitleView") ?: [NSNull null]]) {
+		if ([part isKindOfClass:[UIView class]] && window && part.window == window) parts = CGRectUnion(parts, [part convertRect:part.bounds toView:window]);
+	}
+	if (cluster.size.height < 40.0 || cluster.size.height > screen.height * 0.5) cluster = parts;  
 	if (!CGRectIsNull(cluster)) cluster = CGRectIntersection(cluster, (CGRect){ CGPointZero, screen });
-	BOOL measured = cluster.size.height > 40.0 && cluster.size.height < screen.height * 0.5;  
+	BOOL measured = cluster.size.height > 40.0 && cluster.size.height < screen.height * 0.5;
+	if (!measured) AODLog(@"hình tròn: không đo được đồng hồ, khung %@, các phần %@", NSStringFromCGRect(clock ? [clock convertRect:clock.bounds toView:window] : CGRectNull), NSStringFromCGRect(parts));
 	if (!measured) cluster = CGRectMake(0.0, top + 44.0, screen.width, 130.0);
 
 	
@@ -3068,7 +3092,7 @@ free(_methods);
 _searchedClass = class_getSuperclass(_searchedClass);
 }
 }
-@class MRUNowPlayingViewController; @class SBDefaultProximityBacklightPolicy; @class CSComplicationContainerViewController; @class BLSHBacklightOSInterfaceProvider; @class SpringBoard; @class CSActivityItemViewController; @class SBBacklightPlatformProvider; @class SBBacklightController; @class MTMaterialView; 
+@class MRUNowPlayingViewController; @class SpringBoard; @class BLSHBacklightOSInterfaceProvider; @class SBBacklightController; @class MTMaterialView; @class CSComplicationContainerViewController; @class SBBacklightPlatformProvider; @class CSActivityItemViewController; @class SBDefaultProximityBacklightPolicy; 
 
 
 
@@ -3258,7 +3282,7 @@ static void _logos_method$ProximityGuard$SBDefaultProximityBacklightPolicy$proxi
 
 
 
-static __attribute__((constructor)) void _logosLocalCtor_26cd00c7(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
+static __attribute__((constructor)) void _logosLocalCtor_f097c597(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
 	@autoreleasepool {
 		NSOperatingSystemVersion iOS15 = {15, 0, 0};
 		if (![[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:iOS15]) return;

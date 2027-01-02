@@ -25,6 +25,7 @@ giup() { local dir="$1"; shift; case "$1" in
   ngungquay) kill -INT "$VIDEO"; for _ in $(seq 1 40); do kill -0 "$VIDEO" 2>/dev/null || break; sleep 0.25; done; ls -la "$dir/video.mp4";;
   nhatky) xcrun simctl spawn "$UDID" log stream --level debug --style compact --predicate 'process == "SpringBoard" AND subsystem CONTAINS "SpringBoard"' > "$dir/log.txt" 2>&1 & STREAM=$!;;
   ngungnhatky) kill "$STREAM";;
+  mv) mv "$dir/video.mp4" "$dir/$(basename "$3")"; cp "$dir/$(basename "$3")" "$OUT/$(basename "$dir" | sed s/^aodx-//)/";;
   *) "$@";;
   esac; }
 

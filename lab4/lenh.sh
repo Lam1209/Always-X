@@ -1,8 +1,9 @@
-SO=24
+SO=25
 . lab3/ham.sh; . lab4/chung.sh; dich
 case "$MAY" in ip16) tao ip16 "iPhone X" 16.4;; ip15) tao ip15 "iPhone 8" 15.5;; esac
 [ -n "$UDID" ] || exit 0
 muc4() { local n="$1"; shift; [ -e "/tmp/xong-$n" ] && return 0; "$@"; touch "/tmp/xong-$n"; gui; git fetch -q --depth 1 origin thu-nghiem; [ "$(git rev-parse FETCH_HEAD:lab4)" = "$(git rev-parse HEAD:lab4)" ] || { echo "có danh sách mới"; exit 0; }; }
 GIOIHAN=620; G=AODX_GIALAP=tui,giatoc,pin; N=""; [ "$MAY" = ip15 ] && N=KINH_NHAC=1
-muc4 t2 chay t2 Tweak280Sim tron $G $N
-muc4 c2 trangaod c2
+muc4 f3 chay f3 Tweak280Sim tron $G $N QUAYPHIM=1 CHIPHIM=1
+muc4 t3 chay t3 Tweak280Sim tron $G $N
+muc4 c3 trangaod c3
