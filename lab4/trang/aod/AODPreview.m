@@ -1,4 +1,5 @@
 #import "AODPreview.h"
+#import "AODCircle.h"
 #import <Accelerate/Accelerate.h>
 
 #pragma mark - Màu
@@ -40,7 +41,7 @@ static UIImage *AODSymbol(NSString *name, CGFloat size, UIImageSymbolWeight weig
 #pragma mark - Cài đặt đang mô phỏng
 
 typedef struct {
-	BOOL enabled, notifications, sink, blur, lowBatteryOff, saver, nightOff, pixelShift, pocketMode;
+	BOOL enabled, notifications, sink, blur, circle, clockAbove, lowBatteryOff, saver, nightOff, pixelShift, pocketMode;
 	NSInteger style, timeFormat, duration, nightFrom, nightTo, shiftInterval;
 	float softness, wallpaperLight, brightness, shiftRange;
 } AODValues;
@@ -67,6 +68,9 @@ static const CGFloat kZoom = 0.97;  // cùng mức lùi với tweak
 	CGFloat _unit;  // 1 điểm trên máy thật dài chừng này trong hình
 	UIView *_sideButton, *_screen, *_shade, *_dim, *_clock, *_face, *_cards, *_corners;
 	UIImageView *_sharp, *_soft;
+	UIView *_paper;           // khung chứa hai ảnh trên, che bằng mặt nạ tròn
+	CAGradientLayer *_mask;
+	BOOL _round;              // đang thu trong hình tròn
 	UILabel *_time, *_date, *_faceTime, *_faceDate, *_faceBattery, *_statusBattery;
 	UIImageView *_faceBatteryIcon, *_statusIcon;
 	CAShapeLayer *_ring;
@@ -165,10 +169,16 @@ static const CGFloat kZoom = 0.97;  // cùng mức lùi với tweak
 	_wallpaper = [self paintWallpaper:paper.size];
 	_sharp = [[UIImageView alloc] initWithImage:_wallpaper];
 	_sharp.frame = paper;
-	[_screen addSubview:_sharp];
+	_paper = [[UIView alloc] initWithFrame:_screen.bounds];
+	_mask = AODNewCircleMask(_paper.bounds);
+	_paper.layer.mask = _mask;
+	CGPoint middle = CGPointMake(CGRectGetMidX(_screen.bounds), CGRectGetMidY(_screen.bounds));
+	AODSetCircleMask(_mask, middle, AODCircleCovering(middle, _screen.bounds.size), 0.1, 0.0, nil);
+	[_screen addSubview:_paper];
+	[_paper addSubview:_sharp];
 	_soft = [[UIImageView alloc] initWithFrame:paper];
 	_soft.alpha = 0.0;
-	[_screen addSubview:_soft];
+	[_paper addSubview:_soft];
 	_shade = [[UIView alloc] initWithFrame:_screen.bounds];
 	_shade.backgroundColor = [UIColor blackColor];
 	_shade.alpha = 0.0;
@@ -427,7 +437,7 @@ static const CGFloat kZoom = 0.97;  // cùng mức lùi với tweak
 
 // Độ sáng chỉnh bằng phần trăm ánh sáng, còn mắt thấy theo đường cong: 12% ánh sáng trông như gần một nửa. Vẽ đúng như mắt thấy.
 - (CGFloat)glow {
-	BOOL stays = _values.style == 0 && _values.blur;
+	BOOL stays = _values.style == 0 && (_values.blur || _values.circle);
 	float light = stays ? MAX(_values.brightness, _values.wallpaperLight) : _values.brightness;
 	return pow(light / 100.0, 1.0 / 2.8) * (_powerSaving ? 0.9 : 1.0);
 }
@@ -437,20 +447,44 @@ static const CGFloat kZoom = 0.97;  // cùng mức lùi với tweak
 	return 1.0 - pow(0.55 * MIN(1.0, _values.wallpaperLight / MAX(_values.wallpaperLight, _values.brightness)), 1.0 / 2.2);
 }
 
+// Cụm đồng hồ trong hình vẽ cao từ đâu tới đâu, để xếp hình tròn theo cùng công thức với tweak.
+- (AODCircle)circle {
+	BOOL widgets = AODHasWidgets();
+	return AODPlanCircle(_screen.bounds.size, 44.0 * _unit, [self rectWithX:0 y:widgets ? 90 : 112 width:375 height:widgets ? 200 : 112], _values.clockAbove);
+}
+
 - (void)show:(AODScreen)screen duration:(NSTimeInterval)duration {
-	BOOL showing = screen == AODScreenShowing, apple = _values.style == 0, stays = apple && _values.blur;
+	BOOL showing = screen == AODScreenShowing, apple = _values.style == 0, stays = apple && _values.blur, round = showing && apple && _values.circle;
 	if (!showing) _shift = CGPointZero;
-	if (showing && stays) [self renderBlur];
+	if (showing && (stays || round)) [self renderBlur];
 	CGFloat zoom = showing && !UIAccessibilityIsReduceMotionEnabled() ? kZoom : 1.0, dim = screen == AODScreenAwake ? 0.0 : showing ? 1.0 - [self glow] : 1.0;
 	CGAffineTransform move = CGAffineTransformMakeTranslation(_shift.x, _shift.y);
+	CGAffineTransform paper = CGAffineTransformScale(stays ? move : CGAffineTransformIdentity, _values.sink ? zoom : 1.0, _values.sink ? zoom : 1.0);
+	AODCircle circle = [self circle];
+	void (^movePaper)(void) = ^{ self->_sharp.transform = self->_soft.transform = round ? AODPictureInCircle(circle, self->_screen.bounds.size) : paper; };
+	void (^moveClock)(void) = ^{ self->_clock.transform = CGAffineTransformScale(round ? CGAffineTransformTranslate(move, 0.0, circle.clockMove) : move, zoom, zoom); };
+	BOOL turning = screen != AODScreenOff && round != _round && duration > 0.0 && !UIAccessibilityIsReduceMotionEnabled();
+	if (screen != AODScreenOff) {
+		CGFloat covering = AODCircleCovering(circle.center, _screen.bounds.size);
+		if (turning && round) AODSetCircleMask(_mask, circle.center, covering, 0.1, 0.0, nil);
+		AODSetCircleMask(_mask, circle.center, round ? circle.radius : covering, round ? 0.03 : 0.1, turning ? round ? kCircleClose : kCircleOpen : 0.0, round ? AODCircleCloseCurve() : AODCircleOpenCurve());
+		_round = round;
+	}
+	if (turning) {
+		AODAnimateAlong(round ? AODCircleCloseCurve() : AODCircleOpenCurve(), round ? kCircleClose : kCircleOpen, movePaper, nil);
+		AODAnimateAlong(round ? AODClockMoveCurve() : AODCircleOpenCurve(), round ? kCircleClose : kCircleOpen, moveClock, nil);
+	}
 	void (^changes)(void) = ^{
 		self->_dim.alpha = dim;
 		if (screen == AODScreenOff) return;  // tắt hẳn: chỉ phủ đen, bên dưới giữ nguyên
-		CGAffineTransform paper = CGAffineTransformScale(stays ? move : CGAffineTransformIdentity, self->_values.sink ? zoom : 1.0, self->_values.sink ? zoom : 1.0);
-		self->_sharp.transform = self->_soft.transform = paper;
-		self->_soft.alpha = showing && stays ? 1.0 : 0.0;
-		self->_shade.alpha = !showing ? 0.0 : stays ? [self paperShade] : 1.0;
-		self->_clock.transform = self->_cards.transform = CGAffineTransformScale(move, zoom, zoom);
+		if (!turning) {
+			movePaper();
+			moveClock();
+		}
+		self->_paper.transform = round ? move : CGAffineTransformIdentity;
+		self->_soft.alpha = showing && (stays || round) ? 1.0 : 0.0;
+		self->_shade.alpha = !showing || round ? 0.0 : stays ? [self paperShade] : 1.0;
+		self->_cards.transform = CGAffineTransformScale(move, zoom, zoom);
 		self->_face.transform = move;
 		self->_clock.alpha = showing && !apple ? 0.0 : 1.0;
 		self->_face.alpha = showing && !apple ? 1.0 : 0.0;
@@ -645,8 +679,10 @@ static const float kLowLevel = 0.15f, kUsualLevel = 0.8f;
 	_v.enabled = [self number:@"enabled" default:1] > 0;
 	_v.style = [self number:@"style" default:0];
 	_v.notifications = [self number:@"notifications" default:0] > 0;
-	_v.sink = [self number:@"wallpaperSink" default:0] > 0;
-	_v.blur = [self number:@"wallpaperBlur" default:0] > 0;
+	_v.circle = [self number:@"wallpaperCircle" default:0] > 0;
+	_v.clockAbove = [self number:@"circleClock" default:0] > 0;
+	_v.sink = !_v.circle && [self number:@"wallpaperSink" default:0] > 0;  // như tweak: có hình tròn thì hai mục này nghỉ
+	_v.blur = !_v.circle && [self number:@"wallpaperBlur" default:0] > 0;
 	_v.softness = MIN(100, MAX(0, [self number:@"wallpaperSoftness" default:25]));
 	_v.wallpaperLight = MIN(70, MAX(10, [self number:@"wallpaperLight" default:35]));
 	_v.timeFormat = [self number:@"timeFormat" default:0];
@@ -679,11 +715,12 @@ static const float kLowLevel = 0.15f, kUsualLevel = 0.8f;
 	_scene = [key isEqualToString:@"lowBatteryOff"] ? AODSceneBattery : [key hasPrefix:@"night"] ? AODSceneNight : [key isEqualToString:@"pocketMode"] ? AODSceneCovered : AODSceneNone;
 	_note = [self noteFor:key];
 	if (_screen == AODScreenAwake) [_phone pressSideButton];
-	if ([key isEqualToString:@"wallpaperSink"] && _v.sink && _screen == AODScreenShowing) {  // chỉ thấy được lúc khóa và mở máy
+	BOOL circle = _v.circle && _v.style == 0 && ([key isEqualToString:@"wallpaperCircle"] || [key isEqualToString:@"circleClock"]);
+	if ((circle || ([key isEqualToString:@"wallpaperSink"] && _v.sink)) && _screen == AODScreenShowing) {  // chỉ thấy được lúc khóa và mở máy
 		NSString *note = _note;
 		[self wake];
 		_note = note;
-		[self performSelector:@selector(relock) withObject:nil afterDelay:0.75];
+		[self performSelector:@selector(relock) withObject:nil afterDelay:circle ? 0.9 : 0.75];
 		return;
 	}
 	[self relock];
@@ -715,11 +752,14 @@ static const float kLowLevel = 0.15f, kUsualLevel = 0.8f;
 // Mục vừa đổi không làm màn hình khác đi thì nói vì sao, kẻo tưởng mô phỏng bị hỏng.
 - (NSString *)noteFor:(NSString *)key {
 	BOOL minimal = _v.style == 1, light = [key isEqualToString:@"wallpaperLight"], softness = [key isEqualToString:@"wallpaperSoftness"];
-	if (minimal && ([key hasPrefix:@"wallpaper"] || [key isEqualToString:@"notifications"])) return @"Mục này chỉ dùng cho kiểu Giống Apple.";
+	if (minimal && ([key hasPrefix:@"wallpaper"] || [key hasPrefix:@"circle"] || [key isEqualToString:@"notifications"])) return @"Mục này chỉ dùng cho kiểu Giống Apple.";
 	if (!minimal && [key isEqualToString:@"timeFormat"]) return @"Mục này chỉ dùng cho kiểu Tối giản.";
-	if ((light || softness) && !_v.blur) return @"Bật “Làm mờ hình nền” thì mục này mới có tác dụng.";
-	if ([key isEqualToString:@"brightness"] && !minimal && _v.blur && _v.wallpaperLight >= _v.brightness)
-		return [NSString stringWithFormat:@"Đang làm mờ hình nền nên dùng mức sáng %.0f%% của mục đó.", _v.wallpaperLight];
+	if ([key isEqualToString:@"wallpaperCircle"] && _v.circle) return _v.clockAbove ? @"Hình nền thu vào hình tròn, đồng hồ trượt nhẹ lên trên." : @"Hình nền thu vào hình tròn, đồng hồ trượt nhẹ xuống dưới.";
+	if ([key isEqualToString:@"circleClock"]) return !_v.circle ? @"Bật “Thu hình nền vào hình tròn” thì mục này mới có tác dụng." : _v.clockAbove ? @"Đồng hồ trượt lên trên hình tròn." : @"Đồng hồ trượt xuống dưới hình tròn.";
+	if (_v.circle && ([key isEqualToString:@"wallpaperSink"] || [key isEqualToString:@"wallpaperBlur"])) return @"Đang thu vào hình tròn nên mục này tạm nghỉ.";
+	if ((light || softness) && !_v.blur && !_v.circle) return @"Bật “Làm mờ hình nền” hoặc hình tròn thì mục này mới có tác dụng.";
+	if ([key isEqualToString:@"brightness"] && !minimal && (_v.blur || _v.circle) && _v.wallpaperLight >= _v.brightness)
+		return [NSString stringWithFormat:@"Hình nền đang ở lại nên AOD dùng mức sáng hình nền %.0f%%.", _v.wallpaperLight];
 	if ([key isEqualToString:@"wallpaperSink"] && _v.sink) return @"Hình nền lùi nhẹ cùng đồng hồ lúc tắt và bật máy.";
 	if ([key hasPrefix:@"shift"] && !_v.pixelShift) return @"Bật “Dịch chuyển pixel” thì mục này mới có tác dụng.";
 	if (([key hasPrefix:@"shift"] || [key isEqualToString:@"pixelShift"]) && _v.pixelShift) return @"Đồng hồ dịch nhẹ để không lưu ảnh, ở đây tua nhanh.";
@@ -868,6 +908,7 @@ static const float kLowLevel = 0.15f, kUsualLevel = 0.8f;
 	else if (_scene == AODSceneCovered) [parts addObject:_v.pocketMode ? @"Máy sắp bị che." : @"Máy bị che mà AOD vẫn hiện vì mục “Tắt khi bị che” đang tắt."];
 	else if (_note) [parts addObject:_note];
 	else if (_v.style == 1) [parts addObject:[NSString stringWithFormat:@"Đồng hồ tối giản, sáng %.0f%%.", _v.brightness]];
+	else if (_v.circle) [parts addObject:[NSString stringWithFormat:@"Hình nền thu trong hình tròn, sáng %.0f%%.", MAX(_v.brightness, _v.wallpaperLight)]];
 	else if (stays) [parts addObject:[NSString stringWithFormat:@"Hình nền mờ ở lại, sáng %.0f%%.", MAX(_v.brightness, _v.wallpaperLight)]];
 	else [parts addObject:[NSString stringWithFormat:@"Giữ %@, sáng %.0f%%.", _v.notifications ? AODHasWidgets() ? @"đồng hồ, widget, nhạc và thông báo" : @"đồng hồ, nhạc và thông báo" : AODHasWidgets() ? @"đồng hồ và widget" : @"đồng hồ và ngày", _v.brightness]];
 	if (_v.duration > 0) {

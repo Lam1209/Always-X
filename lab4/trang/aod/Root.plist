@@ -116,6 +116,52 @@ Muốn có nút bật/tắt trong Trung tâm điều khiển: cài CCSupport, r�
 			<key>cell</key>
 			<string>PSGroupCell</string>
 			<key>label</key>
+			<string>Hình tròn (kiểu Giống Apple)</string>
+			<key>footerText</key>
+			<string>Tắt máy thì hình nền thu lại thành một hình tròn, đồng hồ và widget trượt nhẹ xuống dưới hoặc lên trên nó. Mở máy thì hình tròn bung ra đầy màn hình.
+
+Khi bật mục này, hai mục hình nền ở trên tạm nghỉ. Độ mờ và độ sáng ở dưới dùng cho hình tròn.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>label</key>
+			<string>Thu hình nền vào hình tròn</string>
+			<key>key</key>
+			<string>wallpaperCircle</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.aodx.tweak</string>
+			<key>PostNotification</key>
+			<string>com.aodx.tweak/reload</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSegmentCell</string>
+			<key>key</key>
+			<string>circleClock</string>
+			<key>default</key>
+			<integer>0</integer>
+			<key>validTitles</key>
+			<array>
+				<string>Đồng hồ ở dưới</string>
+				<string>Đồng hồ ở trên</string>
+			</array>
+			<key>validValues</key>
+			<array>
+				<integer>0</integer>
+				<integer>1</integer>
+			</array>
+			<key>defaults</key>
+			<string>com.aodx.tweak</string>
+			<key>PostNotification</key>
+			<string>com.aodx.tweak/reload</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
 			<string>Độ mờ (nhẹ → nặng)</string>
 		</dict>
 		<dict>
@@ -142,7 +188,7 @@ Muốn có nút bật/tắt trong Trung tâm điều khiển: cài CCSupport, r�
 			<key>label</key>
 			<string>Độ sáng khi có hình nền (10–70%)</string>
 			<key>footerText</key>
-			<string>Khi bật Làm mờ, hình nền ở lại trong AOD và cả màn hình dùng mức sáng này thay cho Độ sáng AOD. Càng sáng càng tốn pin.</string>
+			<string>Khi bật Làm mờ hoặc Hình tròn, hình nền ở lại trong AOD và cả màn hình dùng mức sáng này thay cho Độ sáng AOD. Càng sáng càng tốn pin.</string>
 		</dict>
 		<dict>
 			<key>cell</key>
