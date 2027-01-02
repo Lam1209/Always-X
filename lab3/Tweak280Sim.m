@@ -1109,6 +1109,13 @@ static void AODCardsChanged(void) {
 - (void)makeRoomWithin:(CFTimeInterval)duration {
 	if (!gCircle.on) return;
 	UIView *clock = AODClockView(), *list = AODList().viewIfLoaded;
+	
+	
+	CALayer *shadow = AODFindView(clock, @"BSUIVibrancyShadowView", NO, 6).layer;
+	if (shadow && ![shadow animationForKey:kHide]) {
+		AODHold(shadow, kHide, @"opacity", @((shadow.presentationLayer ?: shadow).opacity), @0, duration * 0.3);
+		[_hiddenLayers addObject:shadow];
+	}
 	for (UIView *view in self.viewsToKeep) {
 		CGFloat move = view == clock ? gCircle.shape.clockMove : view == list ? gCircle.listMove : gCircle.widgetMove;
 		if (fabs(move) < 0.5 || [view.layer animationForKey:kMove]) continue;
@@ -3107,7 +3114,7 @@ free(_methods);
 _searchedClass = class_getSuperclass(_searchedClass);
 }
 }
-@class SpringBoard; @class MTMaterialView; @class BLSHBacklightOSInterfaceProvider; @class CSComplicationContainerViewController; @class CSActivityItemViewController; @class SBDefaultProximityBacklightPolicy; @class SBBacklightPlatformProvider; @class SBBacklightController; @class MRUNowPlayingViewController; 
+@class MTMaterialView; @class CSComplicationContainerViewController; @class CSActivityItemViewController; @class SBBacklightPlatformProvider; @class SBBacklightController; @class BLSHBacklightOSInterfaceProvider; @class SpringBoard; @class SBDefaultProximityBacklightPolicy; @class MRUNowPlayingViewController; 
 
 
 
@@ -3297,7 +3304,7 @@ static void _logos_method$ProximityGuard$SBDefaultProximityBacklightPolicy$proxi
 
 
 
-static __attribute__((constructor)) void _logosLocalCtor_f6297f54(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
+static __attribute__((constructor)) void _logosLocalCtor_7ed247d0(int __attribute__((__unused__)) argc, char __attribute__((__unused__)) **argv, char __attribute__((__unused__)) **envp) { if (![[NSProcessInfo processInfo].processName isEqualToString:@"SpringBoard"]) return;
 	@autoreleasepool {
 		NSOperatingSystemVersion iOS15 = {15, 0, 0};
 		if (![[NSProcessInfo processInfo] isOperatingSystemAtLeastVersion:iOS15]) return;
